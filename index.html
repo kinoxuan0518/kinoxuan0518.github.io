@@ -10,47 +10,9 @@
 <meta property="og:title" content="Kino Xuan · 漂流的舱 / The Drifting Cabin">
 <meta property="og:description" content="一艘自转飞船里的一节舱，窗外是黑洞。舱里的东西都可以点开。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2308080b'/%3E%3Ccircle cx='16' cy='16' r='9.5' fill='none' stroke='%23f2a33a' stroke-width='3.5'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%23000'/%3E%3C/svg%3E">
-<style>[hidden]{display:none!important}
-/* Boarding controls sit on the live view. Keep the optical centre free. */
-#boarding,#skipIn{position:fixed;z-index:13;bottom:max(7vh,env(safe-area-inset-bottom));color:var(--paper)}
-#boarding{left:50%;transform:translateX(-50%);display:grid;justify-items:center;white-space:nowrap}
-#boarding[hidden],#skipIn[hidden]{display:none}
-#boarding button{cursor:pointer}
-#enterCabin{display:flex;align-items:center;gap:23px;color:#f9ead0;font:600 16px var(--f-serif);letter-spacing:.22em;
-  padding:14px 23px 14px 27px;border:1px solid #ebc391ab;border-radius:3px;
-  background:linear-gradient(125deg,#59391fe8,#1d1714e8 40%,#18181be8);box-shadow:inset 0 1px #fff2,0 6px 32px #0009}
-#enterCabin svg{width:30px;fill:none;stroke:var(--amber);stroke-width:1.25;transition:transform .35s}
-#enterCabin:hover svg{transform:translateX(6px)}
-#beforeMute{font:12px var(--f-mono);letter-spacing:.1em;min-height:44px;background:none;border:0;text-shadow:0 1px 6px black,0 0 4px black}
-#skipIn{right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));min-width:76px;min-height:43px}
-body.intro #idx,body.intro #brand,body.intro #stillTools{visibility:hidden}
-body.intro #nowp,body.viewing #nowp{opacity:1;pointer-events:auto}
-#nowp{background:#110f10d9;border-color:#ecd6ad44;border-radius:4px;padding:0 7px 0 12px;cursor:default;z-index:9;letter-spacing:.08em}
-#nowp .nc button{min-height:42px;padding:4px 10px;margin:0;color:var(--paper);font-size:12px;letter-spacing:.06em}
-#nowp .nc svg{width:11px;height:11px}
-#nowp .nc #npPause{color:#ffdaa0;border-left:1px solid var(--line)}
-#nowp.paused .eq i{animation-play-state:paused;height:2px}
-#nowp.blocked .nc{display:flex}
-body.viewing #nowp{left:50%;right:auto;transform:translateX(-50%);margin:0;top:calc(13px + env(safe-area-inset-top,0px))}
-body.viewing #nowp .nt,body.viewing #nowp .eq,body.viewing #nowp #npPrev,body.viewing #nowp #npNext{display:none}
-body.viewing #nowp #npPause{border:0}
-@media(max-width:640px){
- #nowp{font-size:11px;gap:6px}
- #nowp .nc button{padding:4px 9px}
- #nowp .nt{font-size:0}#nowpT{font-size:11px}
- #nowpK{display:none}
- body.intro #nowp{margin-top:calc(12px + env(safe-area-inset-top,0px))}
- body.viewing #nowp{max-width:140px;left:46%;padding:0 2px}
- body.viewing #nowp .nc button{font-size:11px;padding:4px 6px}
- body.viewing:has(#nowp:not([hidden])) .vclose{font-size:0;letter-spacing:0;padding:8px 12px;min-width:44px}
- body.viewing:has(#nowp:not([hidden])) .vclose:after{content:'×';font-size:20px}
- body.viewing .vhead .t{font-size:18px}
- body.viewing .vhead>div:first-child{max-width:30%}
-}
-@media(max-height:520px){body.viewing #nowp{top:4px}}
-</style>
-<link rel="preload" as="image" href="boot-w.webp" media="(min-aspect-ratio:17/20)" fetchpriority="high">
-<link rel="preload" as="image" href="boot-t.webp" media="(max-aspect-ratio:17/20)" fetchpriority="high">
+<style>[hidden]{display:none!important}</style>
+<link rel="preload" as="image" href="entry-w.webp" media="(min-aspect-ratio:17/20)" fetchpriority="high">
+<link rel="preload" as="image" href="entry-t.webp" media="(max-aspect-ratio:17/20)" fetchpriority="high">
 <style>
 /* every font is served from this site: nothing waits on a third-party font host (which some networks can't reach at all).
    Anton, Space Mono, VT323 and Noto Serif SC (SIL OFL 1.1, via github.com/google/fonts), cut down to the characters on this page */
@@ -110,9 +72,8 @@ body.away #tip,body.intro #tip{display:none}
 #nowp .nc button{background:none;border:0;padding:3px 5px;margin:-3px 0;color:var(--dim);cursor:pointer;font:inherit;letter-spacing:inherit;line-height:1;display:flex;align-items:center}
 #nowp .nc svg{width:9px;height:9px;fill:currentColor;stroke:currentColor;stroke-width:1.4}
 #nowp .nc button:hover,#nowp .nc button:focus-visible{color:var(--paper)}
-#nowp .nc .x{padding-left:8px;margin-left:3px;border-left:1px solid var(--line)}
 @media (pointer:coarse){#nowp .nc button{padding:8px 9px;margin:-8px 0}#nowp .nc svg{width:10px;height:10px}}
-#nowp.blocked .nc{display:none}#nowp.blocked .eq i{animation-play-state:paused}#nowp.blocked{border-color:var(--amber);cursor:pointer}
+#nowp.blocked .eq i{animation-play-state:paused}#nowp.blocked{border-color:var(--amber)}
 #nowp:hover{border-color:rgba(236,231,222,.55)}
 .eq{display:flex;gap:2px;align-items:flex-end;height:10px;flex-shrink:0}
 .eq i{display:block;width:2px;background:var(--amber);animation:eq .9s ease-in-out infinite alternate}
@@ -123,7 +84,7 @@ body.away #tip,body.intro #tip{display:none}
 /* the opening frame, rendered ahead of time, so there is something to look at while this GPU builds the room.
    dimmed under the title; the live frame is the same view, so the boot screen fades straight into it */
 #boot picture,#boot img{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-#boot img{object-fit:cover;opacity:.6}
+#boot img{object-fit:cover;opacity:.64}
 #boot .bk{font-family:var(--f-display);font-size:15px;letter-spacing:.42em;padding-left:.42em;color:var(--paper)}
 #boot .bs{font-family:var(--f-serif);font-weight:600;font-size:12px;letter-spacing:.5em;padding-left:.5em;color:var(--dim)}
 #boot .bl{width:120px;height:1px;background:rgba(236,231,222,.14);margin-top:14px;overflow:hidden}
@@ -834,8 +795,7 @@ body.intro #nowp,body.viewing #nowp{opacity:1;pointer-events:auto}
 #nowp .nc button{min-height:42px;padding:4px 10px;margin:0;color:var(--paper);font-size:12px;letter-spacing:.06em}
 #nowp .nc svg{width:11px;height:11px}
 #nowp .nc #npPause{color:#ffdaa0;border-left:1px solid var(--line)}
-#nowp.paused .eq i{animation-play-state:paused;height:2px}
-#nowp.blocked .nc{display:flex}
+#nowp.paused .eq i{animation:none;height:2px}
 body.viewing #nowp{left:50%;right:auto;transform:translateX(-50%);margin:0;top:calc(13px + env(safe-area-inset-top,0px))}
 body.viewing #nowp .nt,body.viewing #nowp .eq,body.viewing #nowp #npPrev,body.viewing #nowp #npNext{display:none}
 body.viewing #nowp #npPause{border:0}
@@ -853,6 +813,49 @@ body.viewing #nowp #npPause{border:0}
  body.viewing .vhead>div:first-child{max-width:30%}
 }
 @media(max-height:520px){body.viewing #nowp{top:4px}}
+
+/* The treadwall fills the view. Readouts belong at the edges of the pad. */
+#wallv .vbody{position:static;overflow:visible;justify-content:flex-end;align-items:center!important}
+#wallv .vhead{position:relative;z-index:2;pointer-events:none;text-shadow:0 2px 8px #160e0b}
+#wallv .vhead button{pointer-events:auto}
+#wallv .wstage{position:absolute;inset:0;width:100%;height:100%;max-width:none;overflow:hidden}
+#w3{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#w3:active{cursor:grabbing}
+#w3[hidden],#wcv[hidden],#wMarkers[hidden],#orbit[hidden]{display:none}
+#wMarkers{pointer-events:none;position:absolute;inset:0}
+#wMarkers b{position:absolute;left:0;top:0;display:grid;place-items:center;width:23px;height:23px;font:700 12px var(--f-mono);
+  border:1px solid #fff4d4bb;border-radius:50%;color:#ffecd0;background:#201713d6;box-shadow:0 1px 4px #190b0755}
+#wMarkers b[hidden]{display:none}
+#wMarkers b.loose{color:white;border-color:#fe7446;background:#8e321f}
+#wMarkers b.locked{color:#322214;background:#ffcf75;box-shadow:0 0 15px #ffcc6c}
+#wallv .wstage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0f0d0ea6,transparent 19%,transparent 79%,#0f0c0bd9)}
+#wallv .wscore,#orbit{position:absolute;z-index:1;top:calc(78px + env(safe-area-inset-top,0px));border-top:1px solid #e7d6b87a;
+ background:#211710a6;color:#fff3df;backdrop-filter:blur(8px);border-radius:3px}
+#wallv .wscore{right:16px;pointer-events:none}
+#orbit{left:16px;display:flex;align-items:center;gap:8px;font-size:11px;padding-right:12px}
+#orbit button{background:none;color:#ffe0a3;cursor:pointer;border:0;min-height:42px;padding:0 12px;border-right:1px solid #ffe6bd40}
+#wallv .wpad{position:relative;z-index:2;gap:7px}
+#wallv .wpad button{background:linear-gradient(#393431f7,#1a1615fa);color:#ffeacf;border-color:#a4917b;min-height:46px}
+#wallv .wpad button.on{background:#994b22;color:white}
+#wallv .wpad button.on small{color:#ffe3b9}
+#wallv .wmsg{top:auto;bottom:calc(74px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);text-align:center;
+  border:0;padding:7px 11px;line-height:1.45;width:max-content;max-width:92%;font-size:13px;border-radius:3px;z-index:1;background:#20150bcc;pointer-events:none}
+#wallv .wmsg small{font-size:11px;color:#f4dabe;margin:2px 0}
+#wallv .wmsg.fell{top:42%;bottom:auto;pointer-events:auto;transform:translate(-50%,-50%);padding:18px 28px;background:#1a1412ee}
+#wallv .wmsg.fell .k{color:#ffc37f}
+#wallv .wstage:has(#w3[hidden]) .wmsg:not(.fell){top:22%;bottom:auto}
+@media(max-width:640px){
+ #wallv .wscore,#orbit{top:calc(69px + env(safe-area-inset-top,0px))}
+ #wallv .wscore b{font-size:28px}
+ #wallv .wscore small{font-size:10px;letter-spacing:.04em}
+ #orbit{font-size:10px;padding-right:7px;gap:6px}#orbit button{padding:0 9px;font-size:12px}
+ #wallv .wmsg{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-height:590px){
+ #wallv .wscore,#orbit{top:55px}
+ #wallv .wmsg:not(.fell){display:none}
+ #wallv .wpad button{height:40px;min-height:40px}
+}
 </style>
 </head>
 <body>
@@ -861,7 +864,7 @@ body.viewing #nowp #npPause{border:0}
 <div id="shade"></div>
 <div class="hud" id="brand"><button class="k" id="brandK" type="button" data-ia="brand" aria-label="KINO XUAN · 关于我和怎么联系我">KINO XUAN</button><button id="langB" type="button"><b data-l="zh">中</b><i>/</i><b data-l="en">EN</b></button></div>
 <div class="hud" id="nowp" role="group" hidden aria-label="还在放的歌"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="nt"><span id="nowpK">唱机在放</span> · <b id="nowpT"></b></span><span class="nc"><button type="button" id="npPrev" data-ia="prev" aria-label="上一首"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5v7M9 1.5 3 5l6 3.5z"/></svg></button><button type="button" id="npNext" data-ia="next" aria-label="下一首"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M8.5 1.5v7M1 1.5 7 5 1 8.5z"/></svg></button><button type="button" id="npPause"></button><button type="button" id="npMute"></button></span></div>
-<div id="boot" aria-hidden="true"><picture><source media="(max-aspect-ratio:17/20)" srcset="boot-t.webp"><img id="bootI" src="boot-w.webp" alt="" decoding="async" fetchpriority="high"></picture><div class="bk">KINO XUAN</div><div class="bs" data-i="boot">漂流中</div><div class="bl"><i></i></div></div>
+<div id="boot" aria-hidden="true"><picture><source media="(max-aspect-ratio:17/20)" srcset="entry-t.webp"><img id="bootI" src="entry-w.webp" alt="" decoding="async" fetchpriority="high"></picture><div class="bk">KINO XUAN</div><div class="bs" data-i="boot">漂流中</div><div class="bl"><i></i></div></div>
 <div id="boarding" hidden>
   <button id="enterCabin" type="button"><span data-i="enter">进入船舱</span><svg viewBox="0 0 32 14" aria-hidden="true"><path d="M0 7H30L24 1M30 7L24 13"/></svg></button>
   <button id="beforeMute" type="button"></button>
@@ -918,6 +921,9 @@ body.viewing #nowp #npPause{border:0}
   <div class="vhead"><div><div class="k" data-i="wallK">攀岩墙</div><div class="t">THE WALL</div></div><button class="mb vclose" type="button" data-close data-i="back">回到舱里 · ESC</button></div>
   <div class="vbody">
     <div class="wstage" id="wStage"><canvas id="wcv" data-ia="wcvA" aria-label="攀岩小游戏：Q 和 W 是左右手，O 和 P 是左右脚"></canvas>
+      <canvas id="w3" hidden data-ia="wcvA" aria-label="3D 攀岩，拖手脚抓握，拖墙面转动视角"></canvas>
+      <div id="wMarkers" hidden aria-hidden="true"><b>Q</b><b>W</b><b>O</b><b>P</b></div>
+      <div id="orbit" hidden><button type="button" id="wCenter" data-i="resetView">回正</button><span data-i="turnWall">拖墙面转视角</span></div>
       <div class="wscore" aria-live="off"><span><b id="wH">0.00</b> <span data-i="unit">米</span></span><small id="wB"></small></div>
       <div class="wmsg" id="wMsg"></div></div>
     <div class="wpad" id="wPad"><button type="button" data-k="q">Q<small data-i="lh">左手</small></button><button type="button" data-k="w">W<small data-i="rh">右手</small></button><button type="button" data-k="o">O<small data-i="lf">左脚</small></button><button type="button" data-k="p">P<small data-i="rf">右脚</small></button></div>
@@ -1170,7 +1176,7 @@ precision highp float;
 #define AO_N 5
 #define GR_N 12
 #endif
-uniform vec2 uRes,uJit;uniform float uT,uE,uFlick,uHover,uFocal,uGrow,uSway,uLights,uWheel,uFold;uniform vec3 uCamPos,uCamTgt,uTV;uniform int uZero;uniform sampler2D uTVT;uniform float uTVOn,uArm;
+uniform vec2 uRes,uJit;uniform float uT,uE,uFlick,uHover,uFocal,uGrow,uSway,uLights,uWheel,uFold;uniform vec3 uCamPos,uCamTgt,uTV;uniform int uZero;uniform sampler2D uTVT;uniform float uTVOn,uArm,uDisc;uniform vec3 uLabel;
 layout(location=0) out vec4 oCol;layout(location=1) out vec4 oND;layout(location=2) out vec4 oID;
 float h1(float n){return fract(sin(n)*43758.5453);}
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -1567,7 +1573,7 @@ vec2 gStereo(vec3 p,vec2 res){
  vec3 t=p-vec3(2.84,.94,1.86);
  U(sdRB(t,vec3(.2,.035,.17),.012),20.);
  U(sdCyl(t-vec3(0.,.045,-.02),.15,.01),23.);
- U(sdCyl(t-vec3(0.,.058,-.02),.147,.003),22.);
+ if(uDisc>=0.)U(sdCyl(t-vec3(0.,.058,-.02),.147,.003),22.);
  U(sdCyl(t-vec3(0.,.065,-.02),.005,.009),23.);
  U(sdCyl(t-vec3(-.164,.038,.13),.015,.006),23.);
  U(sdCyl(t-vec3(.12,.048,.12),.029,.012),28.);
@@ -2016,7 +2022,9 @@ vec3 albedo(float m,vec3 p,vec3 n){
   return cutOak(abs(n.y)>.5?p.zx:vec2(p.z+p.x,p.y))*.66;}
  if(m==22.){float r=length(p.xz-vec2(2.84,1.84));
   float shine=pow(abs(dot(normalize(p.xz-vec2(2.84,1.84)),vec2(.56,.82))),14.);
-  return r<.045?(r<.006?vec3(.4):vec3(.86,.34,.18)):vec3(.048,.047,.055)*(1.+.45*fpulse(r*220.,.4,PXI*220.)+3.2*shine);}
+  vec2 mark=(p.xz-vec2(2.84,1.84))*rot(uDisc);
+  vec3 paper=mix(uLabel,vec3(.98,.91,.73),smoothstep(.013,.015,mark.y));
+  return r<.045?(r<.006?vec3(.4):paper):vec3(.048,.047,.055)*(1.+.45*fpulse(r*220.,.4,PXI*220.)+3.2*shine);}
  if(m==26.){float id=floor((p.z-1.53)/.021);float k=h1(id*3.7);
   vec3 c=k<.2?vec3(.85,.3,.2):k<.4?vec3(.15,.25,.5):k<.55?vec3(.92,.86,.7):k<.7?vec3(.12,.12,.13):k<.85?vec3(.95,.7,.2):vec3(.3,.55,.5);
   return c*(.8+.25*n2(p.zy*vec2(10.,60.)));}
@@ -2662,7 +2670,7 @@ let costs=[];
 
 /* ================= camera: where you stand, and walking up to things ================= */
 const ROOM={p:[.15,1.72,-4.2],t:[0.,1.05,2.6]};
-const OPEN={p:[2.51,-.045,5.4],t:[2.72,.05,12.6]};
+const OPEN=approach(0);
 /* Same optical axis as the window. Drift away from the antenna, thread the right
    mullion, then brake above the backrest. All distances are in ship metres. */
 function approach(k){
@@ -2762,6 +2770,8 @@ function draw(t){
   if(tvLive){if(view!=='tv')tvFrame(performance.now(),true);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tvc)}
   if(u.uTVT)gl.uniform1i(u.uTVT,3);
   gl.activeTexture(gl.TEXTURE0);
+  gl.uniform1f(u.uDisc,recCur<0?-1:discAngle*Math.PI/180);
+  gl.uniform3fv(u.uLabel,recCur<0?[0,0,0]:hexRGB(RECORDS[recCur].c));
   armV+=(armT-armV)*.14;if(Math.abs(armT-armV)<.002)armV=armT;if(u.uArm)gl.uniform1f(u.uArm,armV);
   if(u.uGrow)gl.uniform1f(u.uGrow,plantV);if(u.uSway)gl.uniform1f(u.uSway,swayV);if(u.uLights)gl.uniform1f(u.uLights,lightsV);if(u.uWheel)gl.uniform1f(u.uWheel,wheelV);if(u.uFold)gl.uniform1f(u.uFold,foldV);
   gl.drawArrays(gl.TRIANGLES,0,3);
@@ -3113,6 +3123,7 @@ function viewStart(k,instant){
   const f=el.querySelector('[data-close]');if(f&&!instant)f.focus({preventScroll:true})}
 function openView(k,instant){
   const el=VIEWS[k],F=FLIP[k];
+  if(k==='wall'&&gl&&!still&&!wallTask)prepareWall();
   if(instant){view=k;document.body.classList.add('away','viewing');document.body.classList.toggle('vrug',k==='rug');el.hidden=false;el.classList.add('in');viewStart(k,true);return}
   busy=true;setHover(0,'idx');document.body.classList.add('away');
   camTo(F.pose,RM?1:1050,()=>{
@@ -3272,6 +3283,20 @@ try{songOn=localStorage.getItem('kx.song')!=='0'}catch(e){}
 const V=new Map();
 function voice(f){let v=V.get(f);
   if(!v){const a=new Audio();a.preload='auto';a.loop=true;a.muted=masterMuted;try{a.volume=0}catch(e){}a.src=f;v={a,f,vol:0,target:0,rate:1.6,dead:false};
+    // The opening piano on this local master peaks 24 dB below its crescendo.
+    // Ease the lift out before the orchestra arrives. Follow media time so a
+    // pause, a seek or a loop does not move the envelope away from the notes.
+    if(f===RECORDS[0].f&&location.protocol!=='file:'){
+      try{
+        ac??=new (window.AudioContext||window.webkitAudioContext)();
+        const trim=ac.createGain();trim.connect(ac.destination);
+        ac.createMediaElementSource(a).connect(trim);
+        const follow=()=>{
+          const k=Math.max(0,Math.min(1,(a.currentTime-27)/14));
+          trim.gain.setTargetAtTime(1+5*(1-k*k*(3-2*k)),ac.currentTime,.12)};
+        trim.gain.value=6;
+        a.addEventListener('timeupdate',follow);a.addEventListener('seeking',follow)
+      }catch(e){/* Native media playback also works without Web Audio. */}}
     a.addEventListener('error',()=>{v.dead=true;v.target=0;if(curV===v)curV=null;syncNow()});V.set(f,v)}
   return v}
 function rampAll(){
@@ -3318,7 +3343,9 @@ function songSync(){
   V.forEach(o=>{if(o!==v){silenceHead(o);o.target=0;o.rate=2.6}});
   curV=v;v.target=.9*levelNow();v.rate=v.target>v.vol?2.:1.2;
   if(pausedByUser){v.target=0;v.a.pause();syncNow();return}
-  if(v.a.paused&&!blocked){const p=v.a.play();
+  if(v.a.paused&&!blocked){
+    if(ac&&ac.state!=='running')ac.resume().catch(()=>{});
+    const p=v.a.play();
     if(p&&p.catch)p.catch(e=>{if(e&&e.name==='NotAllowedError'&&v===curV){blocked=true;syncNow()}})}
   rampAll();syncNow()}
 function pauseMusic(){
@@ -3329,7 +3356,7 @@ function pauseMusic(){
     return}
   pausedByUser=true;recSilence();
   curV.a.pause();
-  if(curV.cueing){releaseHead(curV);try{curV.a.currentTime=resumeAt}catch(e){}}
+  if(curV.cueing){releaseHead(curV);try{curV.a.currentTime=act.k==='r'?resumeAt:0}catch(e){}}
   curV.target=0;syncNow()}
 $('beforeMute').onclick=$('npMute').onclick=muteCabin;
 $('npPause').onclick=pauseMusic;
@@ -3759,32 +3786,41 @@ const SH=[.19,.24],HP=[.13,-.24];            /* shoulder and hip offsets from th
 let W=null,wRaf=0,wLast=0,wAcc=0,wBest=0,wDpr=1;
 try{wBest=+localStorage.getItem('kx.wall.best')||0}catch(e){}
 const rotv=(th,x,y)=>[Math.cos(th)*x-Math.sin(th)*y,Math.sin(th)*x+Math.cos(th)*y];
-function wRoot(l){const o=rotv(W.th,l.o[0],l.o[1]);return [W.c[0]+o[0],W.c[1]+o[1],o[0],o[1]]}
+function wRoot(l){const o=rotv(W.th,l.o[0],l.o[1]*Math.cos(W.lean));return [W.c[0]+o[0],W.c[1]+o[1],o[0],o[1]]}
 function wNew(){
   const mk=(k,s,arm)=>({k,s,arm,o:arm?[s*SH[0],SH[1]]:[s*HP[0],HP[1]],a:arm?.3:.42,b:arm?.3:.42,max:arm?.59:.83,
-    e:{x:0,y:0,px:0,py:0},down:false,grip:null,t0:0});
-  W={c:[0,1.2],cp:[0,1.2],th:0,thp:0,L:[mk('q',-1,1),mk('w',1,1),mk('o',-1,0),mk('p',1,0)],
+    e:{x:0,y:0,z:arm?.096:.206,px:0,py:0,vz:0},down:false,grip:null,t0:0});
+  W={c:[0,1.2],cp:[0,1.2],z:.34,vz:0,lean:-.24,flight:0,impact:0,th:0,thp:0,L:[mk('q',-1,1),mk('w',1,1),mk('o',-1,0),mk('p',1,0)],
     H:[],scroll:0,genTo:0,started:false,dead:false,t:0,fx:[],shown:false};
   wGen(4.6);
   /* start on the wall: both hands on the two jugs, both feet on the two steps */
   W.L.forEach((l,i)=>{const h=W.H[i];l.grip=h;l.e.x=l.e.px=h.x;l.e.y=l.e.py=h.y});
   for(let i=0;i<360;i++)wStep(WDT);W.t=0;
 }
-function wHold(x,y,r){if(!r&&W.H.some(h=>Math.hypot(h.x-x,h.y-y)<.13))return;W.H.push({x,y,r:r||(.034+Math.random()*.028),c:HOLDC[(Math.random()*3)|0],ch:Math.random(),a:Math.random()*3,sq:.75+Math.random()*.35})}
+function wHold(x,y,r){
+  if(!r&&W.H.some(h=>Math.hypot(h.x-x,h.y-y)<.181))return;
+  const col=HOLDC[(W.H.length+Math.floor(y*1.6))%3];
+  W.H.push({x,y,r:r||(.041+Math.random()*.018),c:col,ch:Math.random(),a:(Math.random()-.5)*1.84,sq:.79+Math.random()*.37})}
 function wGen(to){
   if(W.genTo===0){
     wHold(-.26,1.8,.052);wHold(.28,1.86,.052);wHold(-.21,.36,.046);wHold(.23,.44,.046);
-    W.genTo=.66}
+    // A first sequence within reach of the four starting positions.
+    wHold(-.455,1.963,.055);wHold(.464,2.01,.054);
+    wHold(-.368,.678,.053);wHold(.41,.716,.055);
+    W.genTo=.21}
   /* dense enough that a swinging limb usually passes something; the wall moving down brings more past */
   while(W.genTo<to){const y=W.genTo,j=()=>Math.random()*.08;
-    wHold(-1.05+Math.random()*.55,y+j());wHold(-.3+Math.random()*.6,y+.07+j());wHold(.5+Math.random()*.55,y+.03+j());
-    W.genTo+=.21}
+    for(const s of [-1,1]){
+      wHold(s*(.7+Math.random()*.44),y+j());
+      wHold(s*(.19+Math.random()*.32),y+.11+j())}
+    if(Math.random()<.48)wHold(Math.random()*.2-.1,y+j());
+    W.genTo+=.246}
   W.H=W.H.filter(h=>h.y>W.scroll-.7)}
 /* holds a limb may take: hands anything above the waist, feet only below it */
 function wNear(p,R,l){let best=null,bd=R;
   const hip=W.c[1]+HP[1]*Math.cos(W.th);
   for(const h of W.H){const hy=h.y-W.scroll;
-    if(l&&(l.arm?hy<hip+.05:hy>hip-.15))continue;
+    if(hy<.06||l&&(l.arm?hy<hip+.05:hy>hip-.12))continue;
     if(l&&W.L.some(other=>other!==l&&other.grip===h))continue;
     const d=Math.hypot(h.x-p.x,hy-p.y);if(d<bd){bd=d;best=h}}
   return best}
@@ -3794,8 +3830,8 @@ function wReach(l){
   if(l.aim){
     const dx=l.aim.x-rx,dy=l.aim.y-ry,r=Math.min(1,l.max/(Math.hypot(dx,dy)||1));
     return [rx+dx*r,ry+dy*r]}
-  const sw=.5+.5*Math.sin((W.t-l.t0)*2.6+(l.arm?0:1.3));
-  if(l.arm){const a=Math.PI/2-l.s*(-.2+.75*sw);return [rx+Math.cos(a)*.58,ry+Math.sin(a)*.58]}
+  const sw=.5+.5*Math.sin((W.t-l.t0)*2.65-(l.arm?.4:.8));
+  if(l.arm){const a=Math.PI/2-l.s*(-.38+1.04*sw);return [rx+Math.cos(a)*l.max,ry+Math.sin(a)*l.max]}
   return [rx+l.s*(.1+.2*sw),ry-.5+.3*sw]}
 /* move the torso so that a point on it (offset o, world) shifts by d: part translation, part rotation */
 function wShift(o,dx,dy,k){
@@ -3805,8 +3841,23 @@ function wShift(o,dx,dy,k){
 function wStep(dt){
   const L=W.L;W.t+=dt;
   /* like a real auto-treadwall: it creeps, a little faster as you go, and speeds up when you get high so you stay in view */
-  if(W.started&&!W.dead)W.scroll+=Math.min(.7,.035+W.scroll*.006+Math.max(0,W.c[1]-1.55)*.5)*dt;
+  if(W.started&&!W.dead)W.scroll+=Math.min(.7,.035+W.scroll*.006+Math.max(0,W.c[1]-1.4)*.68)*dt;
   if(W.scroll+3.9>W.genTo)wGen(W.scroll+4.6);
+  // In the depth axis the chest stays close under tension, the hips drift
+  // out when a hand releases. Two unloaded hands have a short recovery window.
+  const hands=L.filter(l=>l.arm&&l.grip).length;
+  W.flight=hands?0:W.flight+dt;
+  if(W.flight>.21&&!W.dead)for(const l of L)if(!l.arm)l.grip=null;
+  if(W.dead)W.impact+=dt;
+  const targetZ=W.dead?.68:hands?.315+.056*(2-hands):.49;
+  W.vz+=((targetZ-W.z)*59-10*W.vz)*dt;W.z+=W.vz*dt;
+  W.lean+=((hands?-.24:-.07)-W.lean)*dt*8;
+  for(const l of L){
+    const e=l.e,free=l.down?.035:.12;
+    const z=l.grip?(l.arm?.086:.181)+l.grip.r*.38:(l.arm?.125:.198)+free+Math.max(0,W.z-.32);
+    e.vz+=((z-e.z)*216-e.vz*22)*dt;e.z+=e.vz*dt;
+    const dz=W.z+l.o[1]*Math.sin(W.lean)-e.z;
+    l.max=Math.sqrt(Math.max(.04,(l.a+l.b-.004)**2-dz*dz))}
   /* torso: gravity, a little damping, and a righting torque (a climber leans, but doesn't cartwheel) */
   const vx=(W.c[0]-W.cp[0])*.993,vy=(W.c[1]-W.cp[1])*.993;W.cp=[W.c[0],W.c[1]];
   W.c[0]+=vx;W.c[1]+=vy+WG*dt*dt;
@@ -3815,19 +3866,35 @@ function wStep(dt){
   for(const l of L){if(l.grip)continue;const e=l.e;
     let fx=0,fy=WG;const [rx,ry]=wRoot(l);
     if(l.down){const [tx,ty]=wReach(l);fx+=(tx-e.x)*140;fy+=(ty-e.y)*140+9.8;
-      const h=wNear(l.aim||e,l.aim?.12:.24,l);
+      const h=wNear(l.aim||e,l.aim?.12:.21,l);
       if(h){fx+=(h.x-e.x)*70;fy+=(h.y-W.scroll-e.y)*70}
       if(l.aim){fx+=(tx-e.x)*330;fy+=(ty-e.y)*330}}
     else{fx+=(rx+l.s*(l.arm?.16:.12)-e.x)*14;fy+=(ry-(l.arm?.5:.78)-e.y)*14}
     const ex=(e.x-e.px)*(l.down?.9:.97),ey=(e.y-e.py)*(l.down?.9:.97);e.px=e.x;e.py=e.y;
     e.x+=ex+fx*dt*dt;e.y+=ey+fy*dt*dt}
   for(const l of L)if(l.grip){l.e.x=l.grip.x;l.e.y=l.grip.y-W.scroll;l.e.px=l.e.x;l.e.py=l.e.y}
+  // On landing the knees fold forward, the torso settles over the mat.
+  if(W.dead){
+    const y=.56+.18*Math.exp(-W.impact*7)*Math.cos(W.impact*14);
+    W.c[1]=Math.max(y,W.c[1]);W.c[0]=W.cp[0];
+    for(const l of L){
+      l.e.y=Math.max(l.arm?.078:.052,l.e.y);
+      if(!l.arm)l.e.x+=(W.c[0]+l.s*.26-l.e.x)*dt*7}}
+  // Balance over the loaded support polygon. A hand can only pull, a
+  // high foot only pushes if it is lower than the hip.
+  let weight=0,balance=0;
+  for(const l of L)if(l.grip){
+    const load=l.arm?1.2:.85;
+    balance+=(l.e.x-l.o[0])*load;weight+=load}
   for(let it=0;it<10;it++){
+    if(weight)W.c[0]+=(balance/weight-W.c[0])*.018;
     for(const l of L){const [rx,ry,ox,oy]=wRoot(l),e=l.e;let dx=e.x-rx,dy=e.y-ry;const d=Math.hypot(dx,dy)||1e-6;
       if(l.grip){
         /* a gripping limb: never longer than it is, and its muscle pulls (arm) or pushes (leg) toward a working length */
         if(d>l.max)wShift([ox,oy],dx*(1-l.max/d),dy*(1-l.max/d),1);
-        const rest=l.arm?.4:.74,k=.06;wShift([ox,oy],dx*(1-rest/d)*k,dy*(1-rest/d)*k,1);
+        const rest=l.arm?.36:.68;
+        const stretch=l.arm?Math.max(0,d-rest):dy<-.08?Math.min(0,d-rest):0;
+        wShift([ox,oy],dx*stretch/d*.022,dy*stretch/d*.041,1);
       }else if(d>l.max){e.x=rx+dx/d*l.max;e.y=ry+dy/d*l.max}
       else if(d<.12){e.x=rx+dx/d*.12;e.y=ry+dy/d*.12}}
     /* the mat and the sides */
@@ -3842,25 +3909,26 @@ function wStep(dt){
   W.fx=W.fx.filter(f=>(f.t+=dt)<.6);
 }
 function wFall(){
-  W.dead=true;
-  for(const l of W.L){l.grip=null;l.down=false}
+  W.dead=true;W.flight=1;W.impact=0;
+  for(const l of W.L){l.pointer=l.aim=l.grip=null;l.down=false}
   [...wPad.children].forEach(b=>b.classList.remove('on'));
   const h=W.scroll,nb=h>wBest+.005;
   if(nb){wBest=h;try{localStorage.setItem('kx.wall.best',wBest.toFixed(2))}catch(e){}}
-  wSnd('fall');
-  setTimeout(()=>{if(W&&W.dead)wMsgShow(`<div class="k">${tr('掉下来了','FELL OFF')}</div><b>${h.toFixed(2)}</b> ${tr('米','m')}${nb&&h>.05?tr(' · 新纪录',' · new best'):''}<small>${tr('空格 / 点这里，再来','Space / tap here to go again')}</small>`)},650)}
-function wMsgShow(html){if(!html){wMsg.hidden=true;return}wMsg.innerHTML=html;wMsg.hidden=false}
+  wSnd('fall');contact(94,.13,.25);const fallen=W;
+  setTimeout(()=>{if(W===fallen&&W.dead)wMsgShow(`<div class="k">${tr('掉下来了','FELL OFF')}</div><b>${h.toFixed(2)}</b> ${tr('米','m')}${nb&&h>.05?tr(' · 新纪录',' · new best'):''}<small>${tr('空格 / 点这里，再来','Space / tap here to go again')}</small>`)},650)}
+function wMsgShow(html){wMsg.classList.toggle('fell',!!W?.dead);if(!html){wMsg.hidden=true;return}wMsg.innerHTML=html;wMsg.hidden=false}
 function wIntro(){wMsgShow(tr('拖动手脚，岩点亮起时松开。','Drag a hand or foot. Release on a lit hold.')+
   `<small>${tr('也可以长按下方按钮摆动，松开抓稳。','Or hold a key to swing, then release to grip.')}</small>`)}
 /* Chosen from the same world coordinates as the solver and display. */
 function wCandidate(l){
   const [rx,ry]=wRoot(l),h=wNear(l.aim||l.e,l.aim?.145:.16,l);
-  if(!h||Math.hypot(h.x-rx,h.y-W.scroll-ry)>l.max+.095)return null;
+  if(!h||Math.hypot(h.x-rx,h.y-W.scroll-ry)>l.max+.068)return null;
   return h}
 function wPress(k){
   if(!W||W.dead)return;const l=W.L.find(l=>l.k===k);if(!l||l.down)return;
   /* the wall starts moving with your first move */
   if(!W.started){W.started=true;wMsgShow(null)}
+  if(l.grip)wSnd('release');
   l.down=true;l.moved=false;l.t0=W.t;l.startHold=l.grip;if(l.grip){l.grip=null;l.e.px=l.e.x;l.e.py=l.e.y}
   wPad.querySelector(`[data-k="${k}"]`).classList.add('on')}
 function wRelease(k){
@@ -3869,21 +3937,21 @@ function wRelease(k){
   const h=wCandidate(l);
   l.aim=null;l.pointer=null;
   if(h){
-    l.grip=h;W.fx.push({x:h.x,y:h.y,t:0});wSnd('grab');
+    l.grip=h;contact(l.arm?349:198,.046,.083);W.fx.push({x:h.x,y:h.y,t:0});wSnd('grab');
     if(l.startHold!==h&&navigator.vibrate&&!SHOT&&navigator.userActivation?.hasBeenActive)navigator.vibrate(12)
   }else{
-    W.fx.push({x:l.e.x,y:l.e.y+W.scroll,t:0,miss:true});contact(127,.065,.1)}}
+    W.fx.push({x:l.e.x,y:l.e.y+W.scroll,t:0,miss:true});wSnd('slip');contact(127,.065,.1)}}
 function wReset(){wNew();wMsgShow(null)}
 /* a little sound: chalky click on a grab, a soft thump on the mat */
 function wSnd(kind){
   if(SHOT)return;
   try{
     if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
-    const n=kind==='fall'?.35:.05,sr=ac.sampleRate,b=ac.createBuffer(1,Math.floor(sr*n),sr),d=b.getChannelData(0);
+    const [n,hz,amp]={fall:[.35,180,.9],release:[.071,3700,.17],grab:[.097,1870,.36],slip:[.19,730,.29]}[kind],sr=ac.sampleRate,b=ac.createBuffer(1,Math.floor(sr*n),sr),d=b.getChannelData(0);
     for(let i=0;i<d.length;i++){const t=i/d.length;d[i]=(Math.random()*2-1)*Math.pow(1-t,kind==='fall'?2:4)}
     const src=ac.createBufferSource();src.buffer=b;const f=ac.createBiquadFilter();
-    f.type=kind==='fall'?'lowpass':'bandpass';f.frequency.value=kind==='fall'?180:2400;f.Q.value=kind==='fall'?.7:1.2;
-    const g=ac.createGain();g.gain.value=kind==='fall'?.9:.35;src.connect(f);f.connect(g);g.connect(effects());src.start()
+    f.type=kind==='fall'?'lowpass':'bandpass';f.frequency.value=hz;f.frequency.exponentialRampToValueAtTime(hz*.43,ac.currentTime+n);f.Q.value=kind==='fall'?.7:1.2;
+    const g=ac.createGain();g.gain.value=amp;src.connect(f);f.connect(g);g.connect(effects());src.start()
   }catch(e){}}
 /* two-bone IK for drawing: the elbow or knee, bent outward */
 function wJoint(rx,ry,ex,ey,a,b,s){let dx=ex-rx,dy=ey-ry,d=Math.hypot(dx,dy)||1e-6;const dd=Math.max(Math.abs(a-b)+.01,Math.min(a+b-.001,d));
@@ -3891,10 +3959,11 @@ function wJoint(rx,ry,ex,ey,a,b,s){let dx=ex-rx,dy=ey-ry,d=Math.hypot(dx,dy)||1e
   const j=sg=>{const c=Math.cos(al*sg),sn=Math.sin(al*sg);return [rx+(dx*c-dy*sn)*a,ry+(dx*sn+dy*c)*a]};
   const A=j(1),B=j(-1);return (A[0]-B[0])*s>0?A:B}
 /* ---------- drawing: the same plywood, holds and ink as the wall in the room ---------- */
-function wSize(){const r={width:wcv.clientWidth,height:wcv.clientHeight};wDpr=Math.min(window.devicePixelRatio||1,2);
+function wSize(){wall3D?.size();const r={width:wcv.clientWidth,height:wcv.clientHeight};wDpr=Math.min(window.devicePixelRatio||1,2);
   wcv.width=Math.max(2,Math.round(r.width*wDpr));wcv.height=Math.max(2,Math.round(r.height*wDpr))}
 function wTransform(cw,ch){
-  const sc=Math.min(ch/3.35,cw/(2*WX+.2));return {sc,ox:cw/2,oy:ch-.2*sc}}
+  const sc=Math.min(ch/3.35,cw/(2*WX+.2));
+  return {sc,ox:cw/2,oy:Math.min(ch-.2*sc,ch*.53+1.07*sc)}}
 function wPoint(e){
   const r=wcv.getBoundingClientRect(),{sc,ox,oy}=wTransform(wcv.width,wcv.height);
   return {x:((e.clientX-r.left)*wcv.width/r.width-ox)/sc,y:(oy-(e.clientY-r.top)*wcv.height/r.height)/sc}}
@@ -4060,16 +4129,61 @@ function wDraw(){
     c.fillStyle=l.down||l.grip?'#111':'#ece7de';c.fillText(l.k.toUpperCase(),x,y+.5*u)}
   c.textAlign='left';c.textBaseline='alphabetic';
   $('wH').textContent=W.scroll.toFixed(2);$('wB').textContent=wBest>0?tr('最好 ','best ')+wBest.toFixed(2)+tr(' 米',' m'):tr('墙在往下走','the wall keeps moving down')}
+// A separate canvas preserves the playable 2D wall if WebGL2 is unavailable.
+const w3=$('w3'),markers=$('wMarkers');
+let wall3D=null,wallTask=null,orbitDrag=null,wallModule=null;
+function prepareWall(){
+  wallModule??=import('./wall/scene.js').catch(error=>{console.warn('Using the flat wall',error);return null});
+  return wallModule}
+function flatWall(){
+  wall3D=null;wcv.hidden=false;w3.hidden=markers.hidden=$('orbit').hidden=true;wSize()}
+function loadWall(){
+  if(!gl||still||wallTask)return;
+  wallTask=prepareWall().then(module=>{
+    if(!module)return;
+    const {createWall}=module;
+    w3.hidden=false;
+    wall3D=createWall(w3,markers.children);
+    wcv.hidden=true;markers.hidden=$('orbit').hidden=false;
+    w3.addEventListener('webglcontextlost',flatWall,{once:true})
+  }).catch(error=>{console.warn('Using the flat wall',error);flatWall()})}
+$('wCenter').onclick=()=>wall3D?.center();
+w3.addEventListener('pointerdown',e=>{
+  if(!wall3D||view!=='wall'||busy||!W||W.dead)return;
+  e.preventDefault();w3.setPointerCapture(e.pointerId);
+  const i=wall3D.pick(e),l=W.L[i];
+  if(!l){orbitDrag={id:e.pointerId,x:e.clientX,y:e.clientY};return}
+  if(l.down)return;
+  wPress(l.k);l.pointer=e.pointerId;l.aim={x:l.e.x,y:l.e.y}});
+w3.addEventListener('pointermove',e=>{
+  if(!wall3D)return;
+  if(orbitDrag?.id===e.pointerId){
+    wall3D.rotate(e.clientX-orbitDrag.x,e.clientY-orbitDrag.y);
+    orbitDrag.x=e.clientX;orbitDrag.y=e.clientY;return}
+  const l=W?.L.find(l=>l.pointer===e.pointerId);
+  if(l?.down){l.aim=wall3D.aim(e);l.moved=true}});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])w3.addEventListener(ev,e=>{
+  if(orbitDrag?.id===e.pointerId)orbitDrag=null;
+  const l=W?.L.find(l=>l.pointer===e.pointerId);
+  if(!l?.down)return;
+  if(ev==='pointerup'&&l.moved&&wall3D)l.aim=wall3D.aim(e);
+  else if(l.startHold)l.aim={x:l.startHold.x,y:l.startHold.y-W.scroll};
+  wRelease(l.k)});
 function wFrame(now){
   wRaf=requestAnimationFrame(wFrame);
-  const dt=Math.min(.05,(now-wLast)/1000);wLast=now;wAcc+=dt;
+  const dt=Math.max(0,Math.min(.05,(now-wLast)/1000));wLast=now;wAcc+=dt;
   while(wAcc>=WDT){wStep(WDT);wAcc-=WDT}
-  wDraw()}
-function wStart(){wSize();if(!W||W.dead)wNew();if(!W.started&&!W.shown){W.shown=true;wIntro()}
+  if(wall3D){
+    wall3D.render(W,wCandidate,dt);
+    $('wH').textContent=W.scroll.toFixed(2);
+    $('wB').textContent=wBest>0?tr('最好 ','best ')+wBest.toFixed(2)+tr(' 米',' m'):tr('循环岩壁','TREADWALL')
+  }else wDraw()}
+function wStart(){loadWall();wSize();if(!W||W.dead)wNew();if(!W.started&&!W.shown){W.shown=true;wIntro()}
   cancelAnimationFrame(wRaf);wLast=performance.now();wAcc=0;wRaf=requestAnimationFrame(wFrame)}
-function wStop(){cancelAnimationFrame(wRaf);wRaf=0;if(W)for(const l of W.L)if(l.down)wRelease(l.k)}
+function wStop(){orbitDrag=null;cancelAnimationFrame(wRaf);wRaf=0;if(W)for(const l of W.L)if(l.down)wRelease(l.k)}
 addEventListener('keydown',e=>{if(view!=='wall'||busy)return;const k=WCODE[e.code];
   if(k){e.preventDefault();if(!e.repeat)wPress(k)}
+  else if(wall3D&&['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();wall3D.rotate(w3.clientWidth*(e.code==='ArrowLeft'?.054:-.054),0)}
   else if((e.code==='Space'||e.code==='KeyR')&&W&&W.dead){e.preventDefault();wReset()}});
 addEventListener('keyup',e=>{if(view!=='wall')return;const k=WCODE[e.code];if(k){e.preventDefault();wRelease(k)}});
 addEventListener('blur',()=>{if(view==='wall'&&W)for(const l of W.L)if(l.down)wRelease(l.k)});
@@ -4148,7 +4262,7 @@ if(gl){
 
   }else
   if(SHOT&&Q.has('scope')){scope=true;phys=+(Q.get('phys')||0);zoom=targetZoom=+(Q.get('zoom')||.6);scAp=+(Q.get('ap')||.47);scK=+(Q.get('k')||(scAp>1?0:1));scL=+(Q.get('lit')||1)}
-  if(SHOT&&Q.has('pose')){const k=+Q.get('pose');if(k===9)pose={p:[...OPEN.p],t:[...OPEN.t]};else{pose=objPose(k)}away=1}
+  if(SHOT&&Q.has('pose')){const k=+Q.get('pose');if(k===9)pose=OPEN;else{pose=objPose(k)}away=1}
   if(SHOT&&Q.has('look'))lookX=+Q.get('look');
   if(SHOT&&Q.has('tvtape')){tvTape=+Q.get('tvtape');tvState='play';tvT0=performance.now()-4000;tvColor=hexRGB(TAPES[tvTape].c)}
   if(SHOT&&Q.has('arm'))armV=armT=+Q.get('arm');
