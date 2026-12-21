@@ -10,7 +10,45 @@
 <meta property="og:title" content="Kino Xuan · 漂流的舱 / The Drifting Cabin">
 <meta property="og:description" content="一艘自转飞船里的一节舱，窗外是黑洞。舱里的东西都可以点开。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2308080b'/%3E%3Ccircle cx='16' cy='16' r='9.5' fill='none' stroke='%23f2a33a' stroke-width='3.5'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%23000'/%3E%3C/svg%3E">
-<style>[hidden]{display:none!important}</style>
+<style>[hidden]{display:none!important}
+/* Boarding controls sit on the live view. Keep the optical centre free. */
+#boarding,#skipIn{position:fixed;z-index:13;bottom:max(7vh,env(safe-area-inset-bottom));color:var(--paper)}
+#boarding{left:50%;transform:translateX(-50%);display:grid;justify-items:center;white-space:nowrap}
+#boarding[hidden],#skipIn[hidden]{display:none}
+#boarding button{cursor:pointer}
+#enterCabin{display:flex;align-items:center;gap:23px;color:#f9ead0;font:600 16px var(--f-serif);letter-spacing:.22em;
+  padding:14px 23px 14px 27px;border:1px solid #ebc391ab;border-radius:3px;
+  background:linear-gradient(125deg,#59391fe8,#1d1714e8 40%,#18181be8);box-shadow:inset 0 1px #fff2,0 6px 32px #0009}
+#enterCabin svg{width:30px;fill:none;stroke:var(--amber);stroke-width:1.25;transition:transform .35s}
+#enterCabin:hover svg{transform:translateX(6px)}
+#beforeMute{font:12px var(--f-mono);letter-spacing:.1em;min-height:44px;background:none;border:0;text-shadow:0 1px 6px black,0 0 4px black}
+#skipIn{right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));min-width:76px;min-height:43px}
+body.intro #idx,body.intro #brand,body.intro #stillTools{visibility:hidden}
+body.intro #nowp,body.viewing #nowp{opacity:1;pointer-events:auto}
+#nowp{background:#110f10d9;border-color:#ecd6ad44;border-radius:4px;padding:0 7px 0 12px;cursor:default;z-index:9;letter-spacing:.08em}
+#nowp .nc button{min-height:42px;padding:4px 10px;margin:0;color:var(--paper);font-size:12px;letter-spacing:.06em}
+#nowp .nc svg{width:11px;height:11px}
+#nowp .nc #npPause{color:#ffdaa0;border-left:1px solid var(--line)}
+#nowp.paused .eq i{animation-play-state:paused;height:2px}
+#nowp.blocked .nc{display:flex}
+body.viewing #nowp{left:50%;right:auto;transform:translateX(-50%);margin:0;top:calc(13px + env(safe-area-inset-top,0px))}
+body.viewing #nowp .nt,body.viewing #nowp .eq,body.viewing #nowp #npPrev,body.viewing #nowp #npNext{display:none}
+body.viewing #nowp #npPause{border:0}
+@media(max-width:640px){
+ #nowp{font-size:11px;gap:6px}
+ #nowp .nc button{padding:4px 9px}
+ #nowp .nt{font-size:0}#nowpT{font-size:11px}
+ #nowpK{display:none}
+ body.intro #nowp{margin-top:calc(12px + env(safe-area-inset-top,0px))}
+ body.viewing #nowp{max-width:140px;left:46%;padding:0 2px}
+ body.viewing #nowp .nc button{font-size:11px;padding:4px 6px}
+ body.viewing:has(#nowp:not([hidden])) .vclose{font-size:0;letter-spacing:0;padding:8px 12px;min-width:44px}
+ body.viewing:has(#nowp:not([hidden])) .vclose:after{content:'×';font-size:20px}
+ body.viewing .vhead .t{font-size:18px}
+ body.viewing .vhead>div:first-child{max-width:30%}
+}
+@media(max-height:520px){body.viewing #nowp{top:4px}}
+</style>
 <link rel="preload" as="image" href="boot-w.webp" media="(min-aspect-ratio:17/20)" fetchpriority="high">
 <link rel="preload" as="image" href="boot-t.webp" media="(max-aspect-ratio:17/20)" fetchpriority="high">
 <style>
@@ -777,6 +815,44 @@ body.still #noteS{letter-spacing:.08em}
  #scopeUI .sCtl{gap:3px}#scopeUI .mb{padding-inline:7px}
  .wmsg{font-size:13px;top:27%}
 }
+
+/* Boarding controls sit on the live view. Keep the optical centre free. */
+#boarding,#skipIn{position:fixed;z-index:13;bottom:max(7vh,env(safe-area-inset-bottom));color:var(--paper)}
+#boarding{left:50%;transform:translateX(-50%);display:grid;justify-items:center;white-space:nowrap}
+#boarding[hidden],#skipIn[hidden]{display:none}
+#boarding button{cursor:pointer}
+#enterCabin{display:flex;align-items:center;gap:23px;color:#f9ead0;font:600 16px var(--f-serif);letter-spacing:.22em;
+  padding:14px 23px 14px 27px;border:1px solid #ebc391ab;border-radius:3px;
+  background:linear-gradient(125deg,#59391fe8,#1d1714e8 40%,#18181be8);box-shadow:inset 0 1px #fff2,0 6px 32px #0009}
+#enterCabin svg{width:30px;fill:none;stroke:var(--amber);stroke-width:1.25;transition:transform .35s}
+#enterCabin:hover svg{transform:translateX(6px)}
+#beforeMute{font:12px var(--f-mono);letter-spacing:.1em;min-height:44px;background:none;border:0;text-shadow:0 1px 6px black,0 0 4px black}
+#skipIn{right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));min-width:76px;min-height:43px}
+body.intro #idx,body.intro #brand,body.intro #stillTools{visibility:hidden}
+body.intro #nowp,body.viewing #nowp{opacity:1;pointer-events:auto}
+#nowp{background:#110f10d9;border-color:#ecd6ad44;border-radius:4px;padding:0 7px 0 12px;cursor:default;z-index:9;letter-spacing:.08em}
+#nowp .nc button{min-height:42px;padding:4px 10px;margin:0;color:var(--paper);font-size:12px;letter-spacing:.06em}
+#nowp .nc svg{width:11px;height:11px}
+#nowp .nc #npPause{color:#ffdaa0;border-left:1px solid var(--line)}
+#nowp.paused .eq i{animation-play-state:paused;height:2px}
+#nowp.blocked .nc{display:flex}
+body.viewing #nowp{left:50%;right:auto;transform:translateX(-50%);margin:0;top:calc(13px + env(safe-area-inset-top,0px))}
+body.viewing #nowp .nt,body.viewing #nowp .eq,body.viewing #nowp #npPrev,body.viewing #nowp #npNext{display:none}
+body.viewing #nowp #npPause{border:0}
+@media(max-width:640px){
+ #nowp{font-size:11px;gap:6px}
+ #nowp .nc button{padding:4px 9px}
+ #nowp .nt{font-size:0}#nowpT{font-size:11px}
+ #nowpK{display:none}
+ body.intro #nowp{margin-top:calc(12px + env(safe-area-inset-top,0px))}
+ body.viewing #nowp{max-width:140px;left:46%;padding:0 2px}
+ body.viewing #nowp .nc button{font-size:11px;padding:4px 6px}
+ body.viewing:has(#nowp:not([hidden])) .vclose{font-size:0;letter-spacing:0;padding:8px 12px;min-width:44px}
+ body.viewing:has(#nowp:not([hidden])) .vclose:after{content:'×';font-size:20px}
+ body.viewing .vhead .t{font-size:18px}
+ body.viewing .vhead>div:first-child{max-width:30%}
+}
+@media(max-height:520px){body.viewing #nowp{top:4px}}
 </style>
 </head>
 <body>
@@ -784,8 +860,13 @@ body.still #noteS{letter-spacing:.08em}
 
 <div id="shade"></div>
 <div class="hud" id="brand"><button class="k" id="brandK" type="button" data-ia="brand" aria-label="KINO XUAN · 关于我和怎么联系我">KINO XUAN</button><button id="langB" type="button"><b data-l="zh">中</b><i>/</i><b data-l="en">EN</b></button></div>
-<div class="hud" id="nowp" role="group" hidden aria-label="还在放的歌"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="nt"><span id="nowpK">唱机在放</span> · <b id="nowpT"></b></span><span class="nc"><button type="button" id="npPrev" data-ia="prev" aria-label="上一首"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5v7M9 1.5 3 5l6 3.5z"/></svg></button><button type="button" id="npNext" data-ia="next" aria-label="下一首"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M8.5 1.5v7M1 1.5 7 5 1 8.5z"/></svg></button><button type="button" class="x" id="npStop" data-i="stop">■ 停</button></span></div>
+<div class="hud" id="nowp" role="group" hidden aria-label="还在放的歌"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="nt"><span id="nowpK">唱机在放</span> · <b id="nowpT"></b></span><span class="nc"><button type="button" id="npPrev" data-ia="prev" aria-label="上一首"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5v7M9 1.5 3 5l6 3.5z"/></svg></button><button type="button" id="npNext" data-ia="next" aria-label="下一首"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M8.5 1.5v7M1 1.5 7 5 1 8.5z"/></svg></button><button type="button" id="npPause"></button><button type="button" id="npMute"></button></span></div>
 <div id="boot" aria-hidden="true"><picture><source media="(max-aspect-ratio:17/20)" srcset="boot-t.webp"><img id="bootI" src="boot-w.webp" alt="" decoding="async" fetchpriority="high"></picture><div class="bk">KINO XUAN</div><div class="bs" data-i="boot">漂流中</div><div class="bl"><i></i></div></div>
+<div id="boarding" hidden>
+  <button id="enterCabin" type="button"><span data-i="enter">进入船舱</span><svg viewBox="0 0 32 14" aria-hidden="true"><path d="M0 7H30L24 1M30 7L24 13"/></svg></button>
+  <button id="beforeMute" type="button"></button>
+</div>
+<button id="skipIn" class="mb" type="button" data-i="skipIn" hidden>跳过</button>
 <div class="hud" id="dock">
   <nav id="idx" data-ia="idx" aria-label="舱里的东西"></nav>
   <div id="note"><small id="noteS"></small></div>
@@ -901,7 +982,7 @@ let LANG=(()=>{let q=null;try{q=new URLSearchParams(location.search).get('lang')
   try{const v=localStorage.getItem('kx.lang');if(v==='en'||v==='zh')return v}catch(e){}
   const n=String((navigator.languages&&navigator.languages[0])||navigator.language||'zh').toLowerCase();return n.startsWith('zh')?'zh':'en'})();
 const tr=(zh,en)=>LANG==='en'?en:zh;
-const EN_UI={"alRole":"Kino’s AI companion","stillRug":"Under the rug","steady":"Recenter","play":"Play","eject":"Eject","prev":"Previous","next":"Next","cv": "One cabin in a spinning ship, a black hole beyond the glass. The things in it open up, and the telescope really works.", "brand": "KINO XUAN · about me and how to reach me", "stop": "■ Stop", "boot": "DRIFTING", "idx": "Things in the cabin", "scopeK": "TELESCOPE", "film": "Cinematic", "phys": "Real physics", "zin": "Zoom in", "zout": "Zoom out", "leaveEye": "Leave the eyepiece · ESC", "tvA": "The tapes", "tvK": "VCR", "back": "Back to the cabin · ESC", "sndA": "Theme song sound", "ejectA": "Eject", "shelfLive": "FILM · TV", "shelfAnim": "ANIMATION", "recA": "The stereo", "recK": "TURNTABLE", "bookA": "The desk", "bookK": "NOTEBOOK", "toc": "CONTENTS", "wallA": "The climbing wall", "wallK": "CLIMBING WALL", "wcvA": "Climbing mini-game: Q and W are the left and right hands, O and P the left and right feet", "unit": "m", "lh": "L hand", "rh": "R hand", "lf": "L foot", "rf": "R foot", "alA": "Little Almond", "alK": "AI COMPANION", "alT": "LITTLE ALMOND", "alName": "Little Almond", "alCap": "PROJECTS", "alGh": "All 26 repos ↗", "alLbl": "Talk to Kino’s persona", "alPh": "Say something...", "alSend": "Send", "rugA": "The note under the rug", "rugK": "A NOTE", "putBack": "Put it back · ESC", "rug1": "Not many people lift the rug.<br>You did.", "rug2": "I’ve been looking for people like this: they see a corner curling up and can’t help flipping it over to see what’s underneath. Writing code, training models, building products — it’s all the same.", "rug3": "If that’s you, email me with the subject “Under the rug”. I read those first.", "copy": "Copy", "sig": "— Kino", "doorA": "The hatch · about Kino", "doorK": "HATCH", "plTop": "RESIDENT", "plRole": "BLACKLAKE · AI TEAM RECRUITING", "plBio": "At Blacklake I work with the product and engineering teams on strategy, organization and culture, and mostly I’m looking for the best engineers and researchers in AI. After hours I write code and build a recruiting agent. Physics background; into basketball and climbing. I want to do something for Chinese manufacturing, together.", "plHiring": "BLACKLAKE IS HIRING", "tag1": "Frontend · Backend · Mobile · QA", "tag2": "LLM · RL · Training · Alignment · Code · Agent", "tag3": "Distributed systems · Frameworks", "tag4": "Product · Design · Data · Industrial AI", "plFind": "FIND ME", "mail": "Email", "rednote": "RedNote ↗", "plAl": "Or talk to Little Almond first →"};
+const EN_UI={enter:"Enter cabin",skipIn:"Skip",resetView:"Center",turnWall:"Drag the wall to rotate","alRole":"Kino’s AI companion","stillRug":"Under the rug","steady":"Recenter","play":"Play","eject":"Eject","prev":"Previous","next":"Next","cv": "One cabin in a spinning ship, a black hole beyond the glass. The things in it open up, and the telescope really works.", "brand": "KINO XUAN · about me and how to reach me", "stop": "■ Stop", "boot": "DRIFTING", "idx": "Things in the cabin", "scopeK": "TELESCOPE", "film": "Cinematic", "phys": "Real physics", "zin": "Zoom in", "zout": "Zoom out", "leaveEye": "Leave the eyepiece · ESC", "tvA": "The tapes", "tvK": "VCR", "back": "Back to the cabin · ESC", "sndA": "Theme song sound", "ejectA": "Eject", "shelfLive": "FILM · TV", "shelfAnim": "ANIMATION", "recA": "The stereo", "recK": "TURNTABLE", "bookA": "The desk", "bookK": "NOTEBOOK", "toc": "CONTENTS", "wallA": "The climbing wall", "wallK": "CLIMBING WALL", "wcvA": "Climbing mini-game: Q and W are the left and right hands, O and P the left and right feet", "unit": "m", "lh": "L hand", "rh": "R hand", "lf": "L foot", "rf": "R foot", "alA": "Little Almond", "alK": "AI COMPANION", "alT": "LITTLE ALMOND", "alName": "Little Almond", "alCap": "PROJECTS", "alGh": "All 26 repos ↗", "alLbl": "Talk to Kino’s persona", "alPh": "Say something...", "alSend": "Send", "rugA": "The note under the rug", "rugK": "A NOTE", "putBack": "Put it back · ESC", "rug1": "Not many people lift the rug.<br>You did.", "rug2": "I’ve been looking for people like this: they see a corner curling up and can’t help flipping it over to see what’s underneath. Writing code, training models, building products — it’s all the same.", "rug3": "If that’s you, email me with the subject “Under the rug”. I read those first.", "copy": "Copy", "sig": "— Kino", "doorA": "The hatch · about Kino", "doorK": "HATCH", "plTop": "RESIDENT", "plRole": "BLACKLAKE · AI TEAM RECRUITING", "plBio": "At Blacklake I work with the product and engineering teams on strategy, organization and culture, and mostly I’m looking for the best engineers and researchers in AI. After hours I write code and build a recruiting agent. Physics background; into basketball and climbing. I want to do something for Chinese manufacturing, together.", "plHiring": "BLACKLAKE IS HIRING", "tag1": "Frontend · Backend · Mobile · QA", "tag2": "LLM · RL · Training · Alignment · Code · Agent", "tag3": "Distributed systems · Frameworks", "tag4": "Product · Design · Data · Industrial AI", "plFind": "FIND ME", "mail": "Email", "rednote": "RedNote ↗", "plAl": "Or talk to Little Almond first →"};
 /* static text carries data-i (text), data-ih (html), data-ia (aria-label), data-ip (placeholder); the Chinese is read from the page itself */
 function applyStatic(){
   document.querySelectorAll('[data-i],[data-ih],[data-ia],[data-ip]').forEach(el=>{const d=el.dataset;
@@ -967,7 +1048,7 @@ const TAPES_EN=[{"sp": "Interstellar", "by": "Christopher Nolan", "note": "The b
 TAPES.forEach((tp,i)=>{const e=TAPES_EN[i]||{};tp.sp=e.sp||tp.en;tp.bye=e.by||'';tp.notee=e.note||'';if(tp.s){if(e.st)tp.s.te=e.st;if(e.sa)tp.s.ae=e.sa}});
 const RECORDS=[
  /* t: the song on this record, f: its clip. The first one is on the turntable when you arrive */
- {a:'Interstellar',b:'Hans Zimmer · 原声',t:'Cornfield Chase',f:'audio/r01-interstellar.mp3',c:'#e8a13a',q:'Hans Zimmer Cornfield Chase'},
+ {a:'Interstellar',b:'Hans Zimmer · 原声',t:'原野追逐',te:'Cornfield Chase',f:'audio/r01-interstellar.mp3',c:'#e8a13a',q:'Hans Zimmer Cornfield Chase'},
  {a:'Radiohead',b:'',t:'Creep',f:'audio/r02-radiohead.mp3',c:'#5d8aa8',q:'Radiohead Creep'},
  {a:'Queen',b:'',t:'I Was Born To Love You',f:'audio/r04-queen.mp3',c:'#c8a24a',q:'Queen I Was Born To Love You'},
  {a:'五月天',b:'Mayday',t:'如烟',f:'audio/r05-mayday.mp3',c:'#3fa36b',q:'五月天 如烟'},
@@ -1232,6 +1313,8 @@ void main(){
   vec3 e=emis(m,p,n);col+=e;em=max(e.r,max(e.g,e.b));
   if(s>0.&&abs(s-uHover)<.5)col=col*1.12+vec3(.05,.045,.03);
   col=mix(col,HAZE,1.-exp(-max(t-HZ0,0.)*HZK));
+  // Eyes settle into the warm cabin after the bright limb of the disk.
+  if(ro.z<WZ)col*=mix(vec3(.52,.63,.76),vec3(1.),smoothstep(.06,3.9,WZ-ro.z));
   col=filmic(col);
  }else{
 #ifdef NOOUTSIDE
@@ -1243,6 +1326,17 @@ void main(){
 #endif
 #endif
   col=1.-exp(-col*1.6);col=pow(col,vec3(.9));
+  // The camera passes the two surfaces of the pressure glass. The bright
+  // reflection only crosses the lens while focus is within a few cm of it.
+  float zGlass=WZ-ro.z;
+  if(abs(zGlass)<.58){
+   float zf=exp(-abs(zGlass)*8.);
+   vec2 sheet=ro.xy+rd.xy*zGlass/max(.18,rd.z);
+   float frost=fbm(sheet*vec2(42.,5.));
+   float streak=exp(-abs(rd.y-.24*rd.x-zGlass*2.)*14.);
+   float ghost=exp(-abs(rd.y-.24*rd.x-zGlass*2.-.08)*40.);
+   col+=vec3(.37,.58,.84)*zf*(.13+.19*frost+.49*streak+.35*ghost);
+  }
   // A second pane catches the ceiling tubes and string lights at grazing angles.
   if(ro.z<WZ&&rd.z>.1){
    vec2 w=ro.xy+rd.xy*(WZ-ro.z)/rd.z;
@@ -1604,7 +1698,13 @@ vec2 gBoom(vec3 p,vec2 res){
  float lo=length(vec2(abs(c.x)-.28,abs(c.y)-.28))-.035;
  float ss=mod(s,.9)-.45;
  float fr=max(abs(ss)-.025,abs(sdR2(c,vec2(.28),0.))-.022);
- U(max(min(lo,fr),max(-s,s-length(B-A))),106.);
+ float brace=sdCap(vec3(abs(c.x),c.y,ss),vec3(.28,-.28,-.45),vec3(.28,.28,.45),.017);
+ brace=min(brace,sdCap(vec3(c.x,abs(c.y),ss),vec3(.28,.28,-.45),vec3(-.28,.28,.45),.017));
+ float bounds=max(-s,s-length(B-A));
+ U(max(min(min(lo,fr),brace),bounds),106.);
+ float cable=length(vec2(c.x+.204,c.y-.204))-.038;
+ U(max(cable,bounds),221.);
+ U(max(sdRB(vec3(c.x+.28,c.y-.32,ss),vec3(.045,.028,.087),.012),bounds),222.);
  return res;}
 /* the lived-in layer: a rug, string lights on the ceiling rails, a plant by the glass, a pinboard, a poster */
 /* the rug. its near right corner folds back over itself (uFold 0..1) and shows what was left underneath: a folded note */
@@ -1832,6 +1932,11 @@ vec3 albedo(float m,vec3 p,vec3 n){
   a.x+=.044;mark=min(mark,min(abs(abs(a.x)-.017),abs(a.x-.57*a.y)));
   a.x+=.06;mark=min(mark,abs(sdR2(a,vec2(.018,.028),.014)));
   return mix(c,vec3(.12,.082,.055),bandAt(mark,.0045,PXI)*bandAt(u.y,.031,PXI));}
+ if(m==221.)return mix(vec3(.19,.095,.04),vec3(.93,.55,.14),smoothstep(.09,.11,fract(p.z*4.)));
+ if(m==222.)return vec3(.9,.33,.04);
+ if(m==106.&&p.z>3.){
+  float band=abs(fract((p.z-3.3)*1.14)-.5);
+  return mix(vec3(.43,.52,.63),vec3(.88,.7,.37),1.-smoothstep(.05,.071,band))*(.81+.19*fbm(p.xz*58.));}
  if(m==106.)return vec3(.78,.79,.8);
  if(m==107.)return vec3(.16,.16,.18);
  if(m==80.||m==81.){vec3 c=m==80.?vec3(.46,.17,.13):vec3(.52,.2,.15);
@@ -2069,6 +2174,7 @@ vec3 emis(float m,vec3 p,vec3 n){
   float r=length(q.xy/vec2(.015,.012*(1.-blink)));
   return vec3(.42,.8,1.14)*(.87+.1*sin(uT*2.))*(1.-smoothstep(.58,1.,r));}
  if(m==16.)return vec3(.25,1.,.55)*.9;
+ if(m==222.)return vec3(1.,.28,.045)*(1.05+.54*cos(3.*uT-p.z*.3));
  if(m==110.)return vec3(1.,.95,.88)*.62;
  if(m==91.){float id=floor(p.z/.2)+(p.x>0.?50.:0.);float tw=.82+.18*sin(uT*1.3+id*2.3);
   return mix(vec3(1.,.52,.2),vec3(1.,.74,.42),h1(id*1.7))*1.9*tw*uLights;}
@@ -2459,7 +2565,10 @@ function diag(P){const log=String(P&&P.log||'').replace(/[\u0000-\u0008\u000b-\u
   return `GPU: ${gpuName()}\nquality: ${QUAL}${gl&&gl.isContextLost()?' · context lost':''}${log?'\n'+log:''}`}
 function failGL(P){if(failed)return;failed=true;
   console.warn('Cabin renderer:',diag(P));stillCabin();
-  anim=scAnim=null;intro=busy=scope=win=false;view=null;fb=null;
+  anim=scAnim=null;busy=scope=win=false;view=null;fb=null;
+  booted=true;
+  if(intro&&entered)endIntro();
+  if(intro){document.body.classList.add('intro');gate.hidden=false}
   for(const el of document.querySelectorAll('.view,#winUI,#scopeUI'))el.hidden=true;
   $('eyeV').classList.remove('on');syncNote()}
 if(!gl)stillCabin();
@@ -2553,7 +2662,16 @@ let costs=[];
 
 /* ================= camera: where you stand, and walking up to things ================= */
 const ROOM={p:[.15,1.72,-4.2],t:[0.,1.05,2.6]};
-const OPEN={p:[0.,1.3,1.85],t:[0.,1.27,9.]};           /* face against the glass: how the page opens */
+const OPEN={p:[2.51,-.045,5.4],t:[2.72,.05,12.6]};
+/* Same optical axis as the window. Drift away from the antenna, thread the right
+   mullion, then brake above the backrest. All distances are in ship metres. */
+function approach(k){
+  const blend=(a,b)=>{const x=Math.max(0,Math.min(1,(k-a)/(b-a)));return x*x*(3-2*x)};
+  const u=blend(0,1),s=blend(-.055,.61),settle=blend(.55,1);
+  const z=5.4-9.6*u,x=2.51-2.88*s+.52*settle,y=-.045+1.60*s+.17*settle+.13*Math.sin(Math.PI*u);
+  const p=[x,y,z],t=[x+.21*(1-u)-.15*u-.56*Math.sin(Math.PI*s),
+    y+.095*(1-u)-.67*u-.37*Math.sin(Math.PI*u),z+7.2-.4*u];
+  return {p,t,lens:1.15-.26*blend(.16,.64)+.11*settle}}
 const OBJ={1:[-2.76,1.43,1.95,.6],2:[2.82,1.,1.85,.6],3:[-2.75,1.1,.6,.56],5:[3.05,1.45,.25,.5],6:[.55,1.08,-.03,.62],7:[-2.05,.85,2.12,.66],11:[-3.15,1.62,-.6,.58],12:[1.02,.02,-1.42,.47]};
 const lerp3=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
 const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
@@ -2565,8 +2683,9 @@ const portrait=()=>cssW/cssH<.85;
 function camTo(to,dur,done,awayTo){if(still){pose=to;away=awayTo;done?.();return}anim={a:{p:[...pose.p],t:[...pose.t]},b:to,t0:performance.now(),dur:Math.max(1,dur),done,w0:away,w1:awayTo};dirty=true}
 function camStep(now){
   if(!anim)return false;
-  const k=Math.min(1,(now-anim.t0)/anim.dur),e=ease(k);
-  pose={p:lerp3(anim.a.p,anim.b.p,e),t:lerp3(anim.a.t,anim.b.t,e)};away=anim.w0+(anim.w1-anim.w0)*e;
+  const k=Math.max(0,Math.min(1,(now-anim.t0)/anim.dur)),e=ease(k);
+  if(anim.entry){pose=approach(k);away=1-e}
+  else{pose={p:lerp3(anim.a.p,anim.b.p,e),t:lerp3(anim.a.t,anim.b.t,e)};away=anim.w0+(anim.w1-anim.w0)*e}
   if(k>=1){const d=anim.done;anim=null;dirty=true;if(d)d()}
   return true}
 function goTo(s,then){setHover(0,'idx');document.body.classList.add('away');camTo(objPose(s),RM?1:780,then,1)}
@@ -2607,7 +2726,7 @@ function draw(t){
   /* at the window you look around with the mouse (or a drag) instead of turning the room */
   winK+=((win?1:0)-winK)*.06;if(winK>.001){ct[0]+=winK*mx*2.6;ct[1]-=winK*my*1.6}
   /* portrait phones: a normal lens you can swipe left and right, rather than a fisheye of ceiling and floor */
-  const f=pt?.76:sc.cam.f*Math.min(1,Math.max(.55,asp/1.6));
+  const f=(pt?.76:sc.cam.f*Math.min(1,Math.max(.55,asp/1.6)))*(pose.lens||1);
   lastCam={p:cp,t:ct,f};
   /* history is carried across camera moves (the resolve reprojects it); only a jump starts over */
   const pc=prevCam||{p:cp,t:ct,f,time:t};
@@ -2687,7 +2806,7 @@ function draw(t){
   }else{gl.bindFramebuffer(gl.READ_FRAMEBUFFER,out.f);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,null);
     gl.blitFramebuffer(0,0,cv.width,cv.height,0,0,cv.width,cv.height,gl.COLOR_BUFFER_BIT,gl.NEAREST);gl.bindFramebuffer(gl.READ_FRAMEBUFFER,null)}
   taaFlip=1-taaFlip;taaN++;jitN++;prevCam={p:[...cp],t:[...ct],f,time:t};
-  if(inside&&isMouse&&!SHOT&&!moving&&!busy&&!view&&!win)setHover(s,'scene');
+  if(!intro&&inside&&isMouse&&!SHOT&&!moving&&!busy&&!view&&!win)setHover(s,'scene');
   if(!SHOT)adapt(cost,moving);
   return true}
 function hexRGB(h){return [1,3,5].map(i=>parseInt(h.substr(i,2),16)/255)}
@@ -2741,7 +2860,7 @@ function drip(){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContex
   [0,.18,.33].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';const t=ac.currentTime+d;
     o.frequency.setValueAtTime(900+i*180,t);o.frequency.exponentialRampToValueAtTime(380,t+.12);
     g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.16);
-    o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.2)})}catch(e){}}
+    o.connect(g);g.connect(effects());o.start(t);o.stop(t+.2)})}catch(e){}}
 function waterPlant(){
   busy=true;
   goTo(7,()=>{const grew=plantN<6;if(grew)plantN++;try{localStorage.setItem('kx.plant',String(plantN))}catch(e){}
@@ -2788,12 +2907,13 @@ function placeTip(){
   tip.style.transform=`translate(${Math.max(8,x)}px,${Math.max(8,y)}px)`}
 
 cv.addEventListener('pointerdown',e=>{
-  if(intro){skipIntro();return}
+  if(intro){return}
   if(win){winDrag={x:e.clientX,y:e.clientY,mx:mxT,my:myT};cv.setPointerCapture(e.pointerId);return}
   if(scope){if(scAnim||busy)return;
     fingers.set(e.pointerId,[e.clientX,e.clientY]);anchorLens();cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';return}
   if(portrait()&&!busy&&!view){lookDrag={x:e.clientX,l:lookX};lookMoved=false;cv.setPointerCapture(e.pointerId)}});
 cv.addEventListener('pointermove',e=>{
+  if(intro)return;
   if(win){
     if(winDrag&&e.pointerType!=='mouse'){mxT=Math.max(-1,Math.min(1,winDrag.mx-(e.clientX-winDrag.x)/cssW*2.4));myT=Math.max(-1,Math.min(1,winDrag.my-(e.clientY-winDrag.y)/cssH*2.4))}
     else if(e.pointerType==='mouse'){mxT=e.clientX/cssW*2-1;myT=e.clientY/cssH*2-1}
@@ -2822,7 +2942,8 @@ cv.addEventListener('wheel',e=>{
   if(!scope)return;e.preventDefault();if(scAnim)return;
   if(!drag)focusLens(targetZoom*Math.exp(Math.max(-.22,Math.min(.22,e.deltaY*(e.deltaMode?.03:.0018)))))},{passive:false});
 cv.addEventListener('click',e=>{
-  if(!fb||scope||busy||view||intro||win)return;
+  if(intro){if(entered)skipIntro();else enterCabin();return}
+  if(!fb||scope||busy||view||win)return;
   if(lookMoved){lookMoved=false;return}
   const s=pickAt(e.clientX,e.clientY);
   if(s>0)activate(s)});
@@ -2937,7 +3058,11 @@ function drawScope(t){
   gl.drawArrays(gl.TRIANGLES,0,3);return true}
 
 addEventListener('keydown',e=>{
-  if(intro){skipIntro();return}
+  if(intro){
+    if(e.key==='Escape'&&entered)skipIntro();
+    if((e.key==='Enter'||e.code==='Space')&&!e.repeat&&e.target.tagName!=='BUTTON'){
+      e.preventDefault();entered?skipIntro():enterCabin()}
+    return}
   if(e.key!=='Escape')return;
   if(view)closeView();else if(scope)closeScope();else if(win)closeWindow();else closeCard()});
 addEventListener('resize',()=>{resize();syncNote();fitIdx();if(view==='tv')fitSpines()});
@@ -3046,7 +3171,7 @@ function contact(hz,volume,duration=.08,delay=0){
     const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;
     o.type='triangle';o.frequency.setValueAtTime(hz,t);o.frequency.exponentialRampToValueAtTime(hz*.32,t+duration);
     g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(volume,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
-    o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+duration)
+    o.connect(g);g.connect(effects());o.start(t);o.stop(t+duration)
   }catch(e){}}
 
 /* ---------- the tapes ---------- */
@@ -3133,11 +3258,20 @@ $('bEject').addEventListener('click',eject);
 
 /* ---------- one speaker for the whole cabin: whatever you started last plays, and keeps playing, quietly, when you walk away.
    A playback gesture creates the media element. Merely looking at a sleeve or tape is silent. ---------- */
-let songOn=true,act=null,curV=null,blocked=false,justUnblocked=false,rampRaf=0,rampLast=0;
+let masterMuted=false, pausedByUser=false, effectsBus=null;
+function effects(){
+  if(!effectsBus){effectsBus=ac.createGain();effectsBus.gain.value=masterMuted?0:1;effectsBus.connect(ac.destination)}
+  return effectsBus}
+function muteCabin(){
+  masterMuted=!masterMuted;
+  for(const v of V.values())v.a.muted=masterMuted||!!v.cueing;
+  if(effectsBus)effectsBus.gain.setTargetAtTime(masterMuted?0:1,ac.currentTime,.012);
+  syncNow()}
+let songOn=true,act=null,curV=null,blocked=false,rampRaf=0,rampLast=0;
 try{songOn=localStorage.getItem('kx.song')!=='0'}catch(e){}
 const V=new Map();
 function voice(f){let v=V.get(f);
-  if(!v){const a=new Audio();a.preload='auto';a.loop=true;try{a.volume=0}catch(e){}a.src=f;v={a,f,vol:0,target:0,rate:1.6,dead:false};
+  if(!v){const a=new Audio();a.preload='auto';a.loop=true;a.muted=masterMuted;try{a.volume=0}catch(e){}a.src=f;v={a,f,vol:0,target:0,rate:1.6,dead:false};
     a.addEventListener('error',()=>{v.dead=true;v.target=0;if(curV===v)curV=null;syncNow()});V.set(f,v)}
   return v}
 function rampAll(){
@@ -3162,8 +3296,9 @@ function levelNow(){if(!act)return 0;if(intro)return .6;if(view==='tv')return ac
 /* Start from a trusted gesture. Keep the head silent during travel and preserve the first note. */
 function releaseHead(v){
   if(!v?.cueing)return;
-  clearTimeout(v.timer);v.cueing=false;v.a.muted=false}
+  clearTimeout(v.timer);v.cueing=false;v.a.muted=masterMuted}
 function clipStart(a,travel=0,position=0){
+  pausedByUser=false;blocked=false;
   const c=clipOf(a);
   if(!SHOT&&c?.f&&(a.k!=='t'||songOn)){
     const v=voice(c.f);
@@ -3182,12 +3317,22 @@ function songSync(){
   const v=voice(c.f);if(v.dead){hush(true);return}
   V.forEach(o=>{if(o!==v){silenceHead(o);o.target=0;o.rate=2.6}});
   curV=v;v.target=.9*levelNow();v.rate=v.target>v.vol?2.:1.2;
+  if(pausedByUser){v.target=0;v.a.pause();syncNow();return}
   if(v.a.paused&&!blocked){const p=v.a.play();
     if(p&&p.catch)p.catch(e=>{if(e&&e.name==='NotAllowedError'&&v===curV){blocked=true;syncNow()}})}
   rampAll();syncNow()}
-/* browsers keep a page quiet until it is touched: the first tap or key anywhere starts whatever should be playing */
-function unblock(){if(!blocked)return;blocked=false;if(curV){curV.vol=0;try{curV.a.volume=0}catch(e){}}justUnblocked=true;setTimeout(()=>{justUnblocked=false},700);songSync()}
-addEventListener('pointerdown',unblock,true);addEventListener('keydown',unblock,true);
+function pauseMusic(){
+  if(!curV)return;
+  if(blocked||pausedByUser){
+    blocked=false;pausedByUser=false;songSync();
+    if(view==='rec'&&needleOn&&recSounding())recSound(.1);
+    return}
+  pausedByUser=true;recSilence();
+  curV.a.pause();
+  if(curV.cueing){releaseHead(curV);try{curV.a.currentTime=resumeAt}catch(e){}}
+  curV.target=0;syncNow()}
+$('beforeMute').onclick=$('npMute').onclick=muteCabin;
+$('npPause').onclick=pauseMusic;
 const bSnd=$('bSnd'),nowp=$('nowp');
 /* the needle is down only while a record is actually sounding: not when the browser is still holding the sound back, not when the VCR has the speaker */
 function recSounding(){return recCur>=0&&plinth.classList.contains('loadedR')&&!!act&&act.k==='r'&&act.i===recCur&&!blocked&&!!curV&&!curV.dead&&curV.target>0}
@@ -3201,16 +3346,20 @@ function syncNow(){
   syncArm();
   bSnd.setAttribute('aria-pressed',songOn?'true':'false');bSnd.classList.toggle('off',!songOn);
   bSnd.title=songOn?tr('主题曲：开','Theme song: on'):tr('主题曲：关','Theme song: off');
-  const c=clipOf(act),on=alive(act)&&!!c&&!!c.f&&!!curV&&curV.target>0;
-  nowp.hidden=!(on&&!view);nowp.classList.toggle('blocked',blocked);
-  nowp.setAttribute('aria-label',blocked?tr('点一下打开声音','Tap to turn the sound on'):tr('还在放的歌','Now playing'));
-  if(on){$('nowpK').textContent=blocked?tr('♪ 点一下开声音','♪ Tap for sound'):(act.k==='t'?tr('录像机在放','On the VCR'):tr('唱机在放','On the turntable'));$('nowpT').textContent=LANG==='en'&&c.te||c.t}}
+  const c=clipOf(act),on=alive(act)&&!!c?.f&&!!curV;
+  nowp.hidden=!on;nowp.classList.toggle('blocked',blocked);
+  nowp.classList.toggle('paused',pausedByUser||masterMuted);
+  $('npPause').textContent=blocked?tr('▶ 开声音','▶ Play'):pausedByUser?tr('▶ 继续','▶ Play'):tr('Ⅱ 暂停','Ⅱ Pause');
+  $('npMute').textContent=masterMuted?tr('取消静音','Unmute'):tr('静音','Mute');
+  $('npMute').setAttribute('aria-pressed',String(masterMuted));
+  $('beforeMute').textContent=(masterMuted?'×  ':'♫  ')+tr('原野追逐','Cornfield Chase')+' · '+$('npMute').textContent;
+  nowp.setAttribute('aria-label',tr('音乐控制','Music controls'));
+  if(on){$('nowpK').textContent=pausedByUser?tr('已暂停','Paused'):blocked?tr('待播放','Ready'):(act.k==='t'?tr('录像机','VCR'):tr('唱机','Turntable'));$('nowpT').textContent=LANG==='en'&&c.te||c.t}}
 bSnd.addEventListener('click',()=>{songOn=!songOn;try{localStorage.setItem('kx.song',songOn?'1':'0')}catch(e){}
   if(act&&act.k==='t')songSync();else syncNow()});
-$('npStop').addEventListener('click',()=>{if(justUnblocked)return;if(act&&act.k==='r')stopRec();else{act=null;hush(true)}nowp.hidden=true});
 /* previous / next: on the turntable, the next record in the crate; on the VCR, the next tape on the shelf (the TV follows) */
 function skipTrack(dir){
-  if(justUnblocked||blocked||!act)return;
+  if(blocked||!act)return;
   if(act.k==='r'){const n=RECORDS.length;playRec(((recCur<0?act.i:recCur)+dir+n)%n)}
   else{const n=TAPES.length;let i=tvTape<0?act.i:tvTape;for(let k=0;k<n;k++){i=(i+dir+n)%n;if(TAPES[i].s&&TAPES[i].s.f)break}insertTape(i,spines[i],true)}}
 $('npPrev').addEventListener('click',()=>skipTrack(-1));$('npNext').addEventListener('click',()=>skipTrack(1));
@@ -3390,14 +3539,14 @@ function liftNeedle(){
   if(act?.k==='r'){
     resumeAt=curV?.cueing?resumeAt:(curV?.a.currentTime||0);
     act=null;hush(true)}syncNow()}
-$('cue').onclick=()=>{if(recSounding())liftNeedle();else playRec(Math.max(recCur,0),true)};
-function playRec(i,resume=false){
+$('cue').onclick=()=>{if(act?.k==='r'&&curV)pauseMusic();else playRec(Math.max(recCur,0),true)};
+function playRec(i,resume=false,boarding=false){
   const changed=recCur!==i;
   liftNeedle();if(changed||!resume)resumeAt=0;seatRecord(i);
   if(!SHOT&&!RM&&changed&&view==='rec'){
     plinth.querySelector('.disc').animate([{transform:'translateY(-6%) scale(1.06)',opacity:.2},{transform:'none',opacity:1}],{duration:360,easing:'ease-out'})}
   if(!SHOT&&needleOn)contact(610,.04);
-  clipStart({k:'r',i},960,resumeAt);
+  clipStart({k:'r',i},boarding?0:960,resumeAt);
   if(SHOT)return;
   cueTimer=setTimeout(()=>{
     if(recSounding()&&needleOn&&view==='rec'){contact(225,.09,.07);recSound(.1)}
@@ -3418,7 +3567,7 @@ function recSound(level){
     const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;
     const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=6000;
     const g=ac.createGain();g.gain.value=0;g.gain.setTargetAtTime(level||.5,ac.currentTime,.3);
-    src.connect(hp);hp.connect(lp);lp.connect(g);g.connect(ac.destination);src.start();crackle={src,g}
+    src.connect(hp);hp.connect(lp);lp.connect(g);g.connect(effects());src.start();crackle={src,g}
   }catch(e){}}
 function recSilence(){if(crackle&&ac){const c=crackle;crackle=null;c.g.gain.setTargetAtTime(0,ac.currentTime,.1);setTimeout(()=>{try{c.src.stop()}catch(e){}},400)}}
 
@@ -3510,10 +3659,10 @@ ${PROJ.map(p=>`  ${p.n}${p.z?'（'+p.z+'）':''}：${p.d}`).join('\n')}
 
 ## 舱里有什么（访客问起、或者聊到了，可以顺手指过去）
 - 录像机：一架子录像带，插进去会放主题曲。电影和剧：${TAPES.filter(t=>t.g==='live').map(t=>t.zh+(t.note?'（Kino 写的："'+t.note+'"）':'')).join('、')}。动画：${TAPES.filter(t=>t.g==='anim').map(t=>t.zh+(t.note?'（Kino 写的："'+t.note+'"）':'')).join('、')}。
-- 唱机：${RECORDS.map(r=>r.a+(r.t?'《'+r.t+'》':'')).join('、')}。进门时《星际穿越》的 Cornfield Chase 已放在唱盘上，访客点播放才出声。
+- 唱机：${RECORDS.map(r=>r.a+(r.t?'《'+r.t+'》':'')).join('、')}。点击进入船舱，唱机会自动播放《星际穿越》里的《原野追逐》（Cornfield Chase），可以随时暂停或静音。
 - 书桌：笔记本里有 Kino 写的两篇文章。《关掉一扇窗》：从一个 AI 生成的游戏 demo 说起，"理解"可能只是归纳加命名，像感恩节前的火鸡；碳基的情感和硅基的运算凭什么区分；AI 没有生存本能；如果有一天 AI 被承认为生命，同一个"关掉"就变成了"杀死"——不是动作变了，是意义变了。《一块石头的价格》：价值来自群体共识，共识需要媒介，媒介本身成了最被赋予价值的东西（货币、语言、旗帜）；同一块石头上叠着私人记忆、个人判断、市场价格好几层，叙事是层和层之间渗透的管道；最后这篇文章自己也面对"它有没有价值"。笔记本最后一页是隐形墨水留言：写完字就消失，只有本子记得。
 - 望远镜：可以真的看窗外的黑洞，有"真实物理"和"电影版"两种看法。
-- 攀岩墙：一个像 QWOP 的小游戏，Q W 是两只手，O P 是两只脚，也可以拖动手脚去抓亮起的岩点。
+- 攀岩墙：3D 攀岩游戏，Q W 是两只手，O P 是两只脚，也可以拖动手脚去抓亮起的岩点，拖墙面可以转视角。
 
 ## 格式
 - 回复会显示在聊天气泡里，是纯文本：不用 Markdown 标题、加粗或列点。
@@ -3734,7 +3883,7 @@ function wSnd(kind){
     for(let i=0;i<d.length;i++){const t=i/d.length;d[i]=(Math.random()*2-1)*Math.pow(1-t,kind==='fall'?2:4)}
     const src=ac.createBufferSource();src.buffer=b;const f=ac.createBiquadFilter();
     f.type=kind==='fall'?'lowpass':'bandpass';f.frequency.value=kind==='fall'?180:2400;f.Q.value=kind==='fall'?.7:1.2;
-    const g=ac.createGain();g.gain.value=kind==='fall'?.9:.35;src.connect(f);f.connect(g);g.connect(ac.destination);src.start()
+    const g=ac.createGain();g.gain.value=kind==='fall'?.9:.35;src.connect(f);f.connect(g);g.connect(effects());src.start()
   }catch(e){}}
 /* two-bone IK for drawing: the elbow or knee, bent outward */
 function wJoint(rx,ry,ex,ey,a,b,s){let dx=ex-rx,dy=ey-ry,d=Math.hypot(dx,dy)||1e-6;const dd=Math.max(Math.abs(a-b)+.01,Math.min(a+b-.001,d));
@@ -3756,6 +3905,7 @@ wcv.addEventListener('pointerdown',e=>{
   if(!l||dist(l)>.38)return;
   e.preventDefault();wPress(l.k);l.pointer=e.pointerId;l.aim={x:l.e.x,y:l.e.y};try{wcv.setPointerCapture(e.pointerId)}catch(_){}});
 wcv.addEventListener('pointermove',e=>{
+  if(intro)return;
   const l=W?.L.find(l=>l.pointer===e.pointerId);
   if(l&&l.down){l.aim=wPoint(e);l.moved=true}});
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])wcv.addEventListener(ev,e=>{
@@ -3959,18 +4109,37 @@ function relang(){
 function setLang(l){if(l===LANG)return;LANG=l;try{localStorage.setItem('kx.lang',l)}catch(e){}applyStatic();relang()}
 $('langB').addEventListener('click',()=>setLang(LANG==='en'?'zh':'en'));
 seatRecord(0);relang();
-/* ================= opening: the first frame is the glass and what's outside it; then you step back into the room ================= */
-let booted=false;
-const boot=$('boot');
+/* Entry is a gesture on the live sky, not a separate page. */
+let booted=still,entered=false;
+const boot=$('boot'),gate=$('boarding'),skip=$('skipIn');
 function bootDone(){
-  booted=true;if(!RM)T0=performance.now()-3000;   /* the clock carries on from the snapshot's moment, however long that first frame took */
-
-  if(!intro){boot.remove();return}
-  boot.classList.add('out');setTimeout(()=>boot.remove(),1200);
-  setTimeout(()=>{if(!intro)return;camTo({p:[...ROOM.p],t:[...ROOM.t]},4200,endIntro,0)},1300)}
-function endIntro(){if(!intro)return;intro=false;document.body.classList.remove('intro','away');dirty=true;songSync()}
-function skipIntro(){if(!intro||!booted)return;anim=null;pose={p:[...ROOM.p],t:[...ROOM.t]};away=0;endIntro()}
-
+  booted=true;if(!RM)T0=performance.now()-3000;
+  if(!intro){boot?.remove();return}
+  boot?.classList.add('out');setTimeout(()=>boot?.remove(),1200);
+  gate.hidden=false}
+function enterCabin(){
+  if(!intro||!booted||entered)return;
+  entered=true;gate.hidden=true;boot?.remove();
+  // Keep play() in the original trusted event, including iOS.
+  playRec(0,false,true);
+  if(still||RM){skipIntro();return}
+  skip.hidden=false;
+  camTo(ROOM,6200,endIntro,0);anim.entry=true}
+function endIntro(){
+  if(!intro)return;
+  intro=false;skip.hidden=gate.hidden=true;
+  document.body.classList.remove('intro','away');
+  $('dock').inert=$('brand').inert=false;
+  dirty=true;songSync()}
+function skipIntro(){
+  if(!intro||!entered)return;
+  anim=null;pose={p:[...ROOM.p],t:[...ROOM.t]};away=0;taaN=0;endIntro()}
+$('enterCabin').onclick=enterCabin;skip.onclick=skipIntro;
+if(!SHOT){
+  intro=true;document.body.classList.add('intro');
+  $('dock').inert=$('brand').inert=true;
+  if(still)gate.hidden=false;
+  else if(!RM){pose=approach(0);away=1}}
 if(gl){
   if(SHOT&&Q.has('view')){const v=Q.get('view');openView(v,true);
     if(v==='tv'&&Q.has('tape')){const i=+Q.get('tape');tvTape=i;tvState='play';tvT0=performance.now()-4000;showPic(i);spines[i].classList.add('out');vcr.classList.add('loaded');tvFrame(performance.now(),true);tvStop()}
@@ -3987,7 +4156,6 @@ if(gl){
   if(SHOT&&Q.has('cam')){const v=Q.get('cam').split(',').map(Number);pose={p:v.slice(0,3),t:v.slice(3,6)};away=1}
   if(SHOT&&Q.has('fold'))foldV=foldT=+Q.get('fold');
   if(SHOT&&Q.has('mx')){mx=mxT=+Q.get('mx');my=myT=+(Q.get('my')||0)}
-  if(!SHOT&&!RM){intro=true;pose={p:[...OPEN.p],t:[...OPEN.t]};away=1;document.body.classList.add('intro')}
   if(SHOT||RM)boot.remove();
   resize();syncNote();
   /* start building the room once the boot snapshot is on screen: on many GPUs compiling the scene holds up all drawing on
