@@ -6,7 +6,8 @@ The home page of Kino Xuan: one cabin in a spinning ship drifting by a black hol
 
 - 仍是单页 `index.html`，房间用 WebGL2 实时光线步进绘制。点击攀岩墙时在原页加载 `wall/scene.js` 和本地 Three.js。中文 / English 可切换。
 - 在本机运行 `npm run build && python3 -m http.server 8051 --bind 127.0.0.1 --directory dist`，打开 http://127.0.0.1:8051/ 。
-- 点击「进入船舱」会从舱外穿过舷窗，唱机同时开始播放《原野追逐》。点击画面或「跳过」、按 Esc 都能跳过镜头。进入前可先选静音，进入后用顶部播放器暂停、继续或静音。其余音频只在选曲或插带后加载。
+- 打开或刷新后，镜头自动从舱外穿过舷窗。点击画面、「跳过」或按 Esc 可略过，系统设置「减少动态效果」会直接进入。唱机尝试播放《原野追逐》。若浏览器拦截，点「开声」或与舱景交互可接续，顶部可以暂停和静音。其余音频在选曲或插带后加载。
+- 16 盒带子的图像由本地 `reels.js` 实时绘制。片名显示在录像机下方，点「资料」可看中英片名、年份、主创、曲目和已有短评。点击带架可直接换片，点机器上的 ⏏ 或已装入的带子可退带。
 - 攀岩时拖动手脚，岩点亮起时松开。也可长按 Q / W（左右手）、O / P（左右脚）摆动，再松开抓稳。拖动墙面或按左右方向键转视角，「回正」恢复正面。落垫后按空格或点成绩重来。无 WebGL2 时保留 2D 攀岩。望远镜支持双指缩放和回中。
 - `wall/three.js` 由 npm 的 `three@0.186.0` 用 esbuild 0.27.2 打成浏览器 ESM，只打包场景用到的导出，许可见 `wall/THREE-LICENSE.txt`。无需 CDN。开场静帧 `entry-w.webp` 和 `entry-t.webp` 由页面 `?shot=0&pose=9&t=5&aa=7&scale=1` 导出的画布生成。
 - WebGL2 不可用时显示 `cabin-still.webp`，保留物件入口。可用 `?still=1` 在本地检查静态舱景。
