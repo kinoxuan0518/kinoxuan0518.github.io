@@ -162,7 +162,7 @@ function frame(scene){
   const key=new T.DirectionalLight(0xffe0b5,2.35);key.position.set(-2.8,4.9,3.3);key.target.position.y=1.25;
   key.castShadow=true;Object.assign(key.shadow.camera,{left:-2.15,right:2.15,top:2.15,bottom:-2.15,near:.1,far:10});
   key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.00024;key.shadow.normalBias=.0026;key.shadow.radius=2.3;
-  scene.add(key,key.target,new T.HemisphereLight(0xdceaff,0xffcca7,1.05));
+  scene.add(key,key.target,new T.HemisphereLight(0xdceaff,0xffcca7,1.75));
   const rim=new T.DirectionalLight(0xb8deff,1.45);rim.position.set(4,2,-.6);scene.add(rim);
   return wood}
 
@@ -346,9 +346,9 @@ function athlete(scene){
 export function createWall(canvas,labels){
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false});
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
-  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(43,1,.045,15);
-  scene.background=new T.Color(0x201a17);scene.fog=new T.Fog(0x33281e,4.9,8.2);
+  scene.background=new T.Color(0x3b322c);scene.fog=new T.Fog(0x4a3d31,4.9,8.2);
   const wood=frame(scene),drawHolds=routes(scene),pose=athlete(scene);
   const ends=Array.from({length:4},()=>V(0,0,0)),ray=new T.Raycaster();
   const sight=new T.Plane(V(0,0,1),-.075);

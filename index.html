@@ -56,11 +56,11 @@ button{font:inherit;color:inherit}
 button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;background:var(--ink);transition:filter .5s ease}
-body.viewing #cv{filter:blur(10px) brightness(.48) saturate(.8)}
-body.viewing.vrug #cv{filter:brightness(.9)}
+body.viewing #cv{filter:brightness(.9)}   /* up close the room behind stays sharp: a blurred room only reads as a blurry page */
 #brand,#dock,#nowp{transition:opacity .4s ease}
 body.away #brand,body.away #dock,body.away #nowp,body.intro #brand,body.intro #dock,body.intro #nowp{opacity:0;pointer-events:none}
 body.away #tip,body.intro #tip{display:none}
+#tipK{text-shadow:0 0 2px rgba(8,8,10,.9),0 0 7px rgba(8,8,10,.75)}
 #nowp{top:0;right:0;margin-top:calc(12px + env(safe-area-inset-top,0px));margin-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:10px;
   font-size:10px;letter-spacing:.16em;color:var(--paper);background:rgba(8,8,11,.5);border:1px solid var(--line);padding:7px 10px;cursor:pointer;max-width:calc(100vw - 230px)}
 /* narrow screens: the player drops to a second row under the name instead of sliding over it */
@@ -207,8 +207,7 @@ body.away #bubble,body.viewing #bubble,body.scoping #bubble{display:none}
 #stillTools{position:fixed;bottom:90px;left:16px;z-index:3}
 body.still #cv{display:none}
 body.still::before{content:'';position:fixed;inset:0;background:var(--ink) url(cabin-still.webp) center/cover no-repeat;transition:filter .5s}
-body.still.viewing::before{filter:blur(10px) brightness(.48) saturate(.8)}
-body.still.viewing.vrug::before{filter:brightness(.9)}
+body.still.viewing::before{filter:brightness(.9)}
 body.still.away #stillTools{display:none}
 body.still:has(#winUI:not([hidden]))::before{background-image:url(boot-w.webp)!important}
 @media(max-aspect-ratio:17/20){body.still:has(#winUI:not([hidden]))::before{background-image:url(boot-t.webp)!important}}
@@ -221,7 +220,6 @@ body.still:has(#winUI:not([hidden]))::before{background-image:url(boot-w.webp)!i
 .ix::before{content:'';position:absolute;top:0;left:50%;width:1px;height:9px;background:currentColor;opacity:.75;transform-origin:top;transition:height .3s cubic-bezier(.16,1,.3,1),background .2s,opacity .2s}
 .ix span{font-family:var(--f-serif);font-weight:900;font-size:15px;line-height:1;letter-spacing:.06em}
 .ix b{font-family:var(--f-mono);font-weight:400;font-size:9px;line-height:1;letter-spacing:.2em;padding-left:.2em;color:var(--hud-dim);transition:color .2s;order:2}
-#idx.has .ix{opacity:.42}
 #idx .ix:hover,#idx .ix.on,#idx .ix:focus-visible{opacity:1;color:var(--c)}
 .ix:hover::before,.ix.on::before,.ix:focus-visible::before{height:14px;width:2px;margin-left:-.5px;background:var(--c);opacity:1}
 .ix:hover b,.ix.on b,.ix:focus-visible b{color:var(--c)}
@@ -267,10 +265,12 @@ body.scoping #brand,body.scoping #dock,body.scoping #tip,body.scoping #nowp{disp
   display:flex;flex-direction:column;gap:14px}
 /* opening a view is one move: the camera lands on the object, then the object itself lifts off and becomes the panel.
    only the backdrop and the parts around the object fade; the object never does. */
-.view::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(10,10,13,.4);opacity:0;transition:opacity .55s ease}
+.view::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(10,10,13,.1);opacity:0;transition:opacity .55s ease}
 .view.in::before{opacity:1}
 .view .fx{opacity:0;transition:opacity .35s ease}
 .view.in .fx{opacity:1;transition:opacity .5s ease .3s}
+.vhead,.np{text-shadow:0 0 2px rgba(10,9,8,.55),0 1px 9px rgba(10,9,8,.6)}
+.view :is(.vhead,.np){--dim:#e4ddd0}
 .vhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-shrink:0}
 .vhead .k{font-size:10px;letter-spacing:.3em;color:var(--dim);white-space:nowrap}
 .vhead .t{font-family:var(--f-display);font-size:clamp(22px,3vw,30px);letter-spacing:.06em;line-height:1;margin-top:5px}
@@ -281,7 +281,7 @@ body.scoping #brand,body.scoping #dock,body.scoping #tip,body.scoping #nowp{disp
 /* --- tapes: in the room (.room). The section is only a sheet of glass here: what shows through it is the cabin --- */
 body.viewing.vtv #cv{filter:none}
 #tv.room{display:block;padding:0;cursor:default}
-#tv.room::before{display:none}#tv.room::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s ease;background:linear-gradient(90deg,rgba(7,7,10,.62),rgba(7,7,10,.3) 20%,transparent 30%)}#tv.room.in::after{opacity:1}
+#tv.room::before{display:none}#tv.room::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s ease;background:linear-gradient(90deg,rgba(7,7,10,.34),rgba(7,7,10,.18) 20%,transparent 30%)}#tv.room.in::after{opacity:1}
 #tv.room.slim::after{background:linear-gradient(transparent 78%,rgba(7,7,10,.86) 94%)}
 #tv.room .vhead{position:absolute;z-index:3;right:max(16px,env(safe-area-inset-right,0px));top:calc(14px + env(safe-area-inset-top,0px));left:auto;pointer-events:none}
 #tv.room .vhead>div{display:none}#tv.room .vclose{pointer-events:auto;background:rgba(9,9,12,.42)}
@@ -297,7 +297,7 @@ body.viewing.vtv #cv{filter:none}
 #tv.room :is(.ctl button,.spine):focus-visible{outline:2px solid #ffd99a;outline-offset:1px;border-radius:3px}
 #tv.room.pan :is(.scr,.spine){touch-action:none}#tv.room.pan{touch-action:none}
 /* the card: set on the dark wall beside the set */
-#tv.room .tvlinks{position:absolute;z-index:2;left:max(36px,env(safe-area-inset-left,0px));top:50%;width:var(--capw,280px);transform:translateY(-50%);display:block;min-height:0;pointer-events:none}
+#tv.room .tvlinks{position:absolute;text-shadow:0 0 2px rgba(10,9,8,.6),0 1px 9px rgba(10,9,8,.65);z-index:2;left:max(36px,env(safe-area-inset-left,0px));top:50%;width:var(--capw,280px);transform:translateY(-50%);display:block;min-height:0;pointer-events:none}
 #tv.room #pic{font:600 13.5px/1.8 var(--f-serif);letter-spacing:.02em;color:#ded6c8;text-shadow:0 1px 10px rgba(4,4,7,.8)}
 .cap{animation:capIn .4s ease both}@keyframes capIn{from{opacity:0;transform:translateY(5px)}}
 .cap i{display:block;width:max-content;font:400 15px/1 var(--f-display);letter-spacing:.06em;color:var(--ca);border-top:3px solid var(--ca);padding-top:9px;min-width:34px}
@@ -316,7 +316,7 @@ body.viewing.vtv #cv{filter:none}
 @media(max-height:559px) and (min-aspect-ratio:17/20){#tv.room.slim .tvlinks{right:auto;left:max(14px,env(safe-area-inset-left,0px));bottom:14px;width:calc(20vw - 26px)}#tv.room.slim .cap{display:block}#tv.room.slim .cap :is(h3,.song){margin-top:8px}#tv.room.slim::after{background:linear-gradient(90deg,rgba(7,7,10,.6),transparent 30%)}#tv.room.slim .cap.idle{text-align:left}}
 @media(prefers-reduced-motion:reduce){.cap{animation:none}#tv.room #telly{transition:none}}
 /* --- the same, laid out flat, where the close-up can't be drawn --- */
-#tv::before{background:radial-gradient(120% 90% at 35% 45%,color-mix(in srgb,var(--tv,#5c7cff) 24%,rgba(10,10,13,.5)) 0%,rgba(10,10,13,.72) 64%);transition:background .6s,opacity .55s ease}
+#tv::before{background:radial-gradient(120% 90% at 35% 45%,color-mix(in srgb,var(--tv,#5c7cff) 14%,rgba(10,10,13,.2)) 0%,rgba(10,10,13,.38) 70%);transition:background .6s,opacity .55s ease}
 #tv .vbody{align-items:center}
 .tvwrap{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 .tvset{width:min(100%,640px,calc((100vh - 260px)*1.25));aspect-ratio:4/3.35;max-width:100%;
@@ -449,7 +449,7 @@ body.en #pic:empty::before{content:'Choose a tape from the shelf'}
 @media(prefers-reduced-motion:reduce){.cassette.live .reel{animation:none}}
 
 /* --- stereo --- */
-#rec::before{background:radial-gradient(110% 80% at 30% 50%,color-mix(in srgb,var(--rc,#2fc6c0) 20%,rgba(11,10,12,.5)) 0%,rgba(11,10,12,.72) 62%);transition:background .6s,opacity .55s ease}
+#rec::before{background:radial-gradient(110% 80% at 30% 50%,color-mix(in srgb,var(--rc,#2fc6c0) 12%,rgba(11,10,12,.12)) 0%,rgba(11,10,12,.26) 70%);transition:background .6s,opacity .55s ease}
 #rec .vbody{align-items:center}
 .deck{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 /* Walnut deck. The highlight is fixed to the light while the pressing turns below it. */
@@ -506,7 +506,7 @@ body.en #pic:empty::before{content:'Choose a tape from the shelf'}
 .np .k{font-size:10px;letter-spacing:.3em;color:var(--dim)}
 .np .a{font-family:var(--f-display);font-size:clamp(22px,3.2vw,34px);line-height:1.1;margin-top:4px}
 .np .links{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
-.np .links a,.np .links button{font-size:10px;letter-spacing:.18em;color:var(--paper);border:1px solid var(--line);padding:6px 10px;text-decoration:none;background:transparent;cursor:pointer}
+.np .links a,.np .links button{font-size:10px;letter-spacing:.18em;color:var(--paper);border:1px solid var(--line);padding:6px 10px;text-decoration:none;background:rgba(14,12,11,.46);cursor:pointer}
 .np .links a:hover,.np .links button:hover{border-color:var(--paper)}
 .np .links .nf{flex-basis:100%;font-family:var(--f-serif);font-size:12px;color:var(--dim);margin-bottom:2px}
 .crate{width:min(46%,560px);flex-shrink:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-content:center;min-width:0;max-height:100%;overflow:auto;padding:4px}
@@ -521,7 +521,7 @@ body.en #pic:empty::before{content:'Choose a tape from the shelf'}
 .sleeve .sb{position:absolute;left:8%;top:8%;font-size:8px;letter-spacing:.14em;opacity:.8}
 
 /* --- desk --- */
-#book::before{background:radial-gradient(100% 80% at 50% 40%,rgba(42,31,20,.55) 0%,rgba(13,11,9,.75) 70%)}
+#book::before{background:radial-gradient(100% 80% at 50% 40%,rgba(42,31,20,.1) 0%,rgba(13,11,9,.24) 80%)}
 #book .vbody{justify-content:center}
 .spread{width:min(100%,1080px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);background:#efe7d4;color:#22201c;border-radius:6px;
   box-shadow:0 30px 70px rgba(0,0,0,.55);position:relative;min-height:0}
@@ -584,7 +584,7 @@ body.en #pic:empty::before{content:'Choose a tape from the shelf'}
 .nt-mail span{font-family:var(--f-mono);font-size:13px;letter-spacing:.02em;color:#2b3a7a}
 .nt-mail button{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;background:transparent;color:#2b3a7a;border:1px solid rgba(43,58,122,.45);padding:3px 8px;cursor:pointer}
 @media (max-width:720px){.rugnote{margin:auto;padding:22px 22px 18px}.rugnote p{font-size:18px}}
-#doorv::before{background:radial-gradient(100% 80% at 50% 40%,rgba(52,40,22,.55) 0%,rgba(12,10,8,.8) 70%)}
+#doorv::before{background:radial-gradient(100% 80% at 50% 40%,rgba(52,40,22,.1) 0%,rgba(12,10,8,.26) 80%)}
 #doorv .vbody{justify-content:flex-start;align-items:flex-start;overflow:auto}
 .plate{width:min(100%,660px);margin:auto;flex-shrink:0;background:linear-gradient(170deg,#2c261d,#1a1611);border:1px solid rgba(216,176,106,.35);
   box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,240,210,.08);padding:22px 30px 26px;color:#efe4cc}
@@ -609,7 +609,7 @@ body.en #pic:empty::before{content:'Choose a tape from the shelf'}
 /* --- 小杏仁 --- */
 /* mist blue and cream: a soft grey-blue that sits with the almond's own warm colour, and a cream from its skin as the second accent */
 #almondv{--al:#b4c8dc;--alr:180,200,220;--alw:#e8d5b0}
-#almondv::before{background:radial-gradient(100% 80% at 30% 40%,rgba(40,50,64,.6) 0%,rgba(14,17,23,.8) 70%)}
+#almondv::before{background:radial-gradient(100% 80% at 30% 40%,rgba(40,50,64,.12) 0%,rgba(14,17,23,.3) 80%)}
 #almondv .vbody{gap:18px;min-height:0}
 .al-side{width:min(40%,430px);flex-shrink:0;display:flex;flex-direction:column;gap:10px;min-height:0}
 .al-id{display:flex;align-items:center;gap:14px}
@@ -806,7 +806,7 @@ body.still #noteS{letter-spacing:.08em}
 .hit em{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,4px);font:700 12px var(--f-mono);color:#fff3d8;background:#141113e8;border:1px solid #ffd99a55;padding:3px 8px;border-radius:3px;white-space:nowrap;opacity:0;transition:opacity .18s,transform .18s;pointer-events:none}
 .hit.on em{opacity:1;transform:translate(-50%,0)}
 .gl .hit.on{cursor:grabbing}.gl #volHit.on{cursor:ns-resize}
-.np .hint{font-family:var(--f-serif);font-size:12px;color:var(--dim);letter-spacing:.04em;margin-top:8px}
+.np .hint{font-family:var(--f-serif);font-size:12px;color:var(--paper);letter-spacing:.04em;margin:8px auto 0;width:fit-content;max-width:100%;padding:3px 10px;border-radius:3px;background:rgba(14,12,11,.46)}
 .np .hint[hidden]{display:none}
 
 .wstage{max-width:850px;align-self:center}.wscore{right:max(4%,calc(50% - 240px));top:2%;background:#21120ba6;padding:7px 12px;box-shadow:0 2px 3px #160b0444;border-top:1px solid #ffeed766}
@@ -1320,7 +1320,7 @@ precision highp float;
 #define AO_N 5
 #define GR_N 12
 #endif
-uniform vec2 uRes,uJit;uniform float uT,uE,uFlick,uHover,uFocal,uGrow,uSway,uLights,uWheel,uFold;uniform vec3 uCamPos,uCamTgt,uTV;uniform int uZero;uniform sampler2D uTVT,uTapeT;uniform vec4 uKit,uRow;uniform float uGone,uTVOn,uArm,uDisc,uDim;uniform vec3 uLabel;uniform vec4 uSpot;
+uniform vec2 uRes,uJit;uniform float uT,uE,uFlick,uHover,uFocal,uGrow,uSway,uLights,uWheel,uFold;uniform vec3 uCamPos,uCamTgt,uTV;uniform int uZero;uniform sampler2D uTVT,uTapeT;uniform vec4 uKit,uRow;uniform float uGone,uTVOn,uArm,uDisc;uniform vec3 uLabel;uniform vec4 uSpot;
 layout(location=0) out vec4 oCol;layout(location=1) out vec4 oND;layout(location=2) out vec4 oID;
 float h1(float n){return fract(sin(n)*43758.5453);}
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -1343,7 +1343,7 @@ float sessOf(float m){return (m>=10.&&m<100.)?floor(m/10.):((m>=200.&&m<210.)?11
 float star(vec2 q){vec2 g=floor(q),f=fract(q)-.5;float s=h2(g);vec2 o=(vec2(h2(g+1.7),h2(g+5.3))-.5)*.7;
  return step(.9,s)*smoothstep(.14,.0,length(f-o))*(.4+.6*h2(g+9.1));}
 #define U(d,m) {float _d=(d);if(_d<res.x)res=vec2(_d,m);}
-float PXW=.001,PXI=.001;
+float PXW=.001,PXI=.001;uniform float uFoot;
 float pI(float x,float d){return floor(x)*d+min(fract(x),d);}
 float fpulse(float x,float d,float w){w=max(w,1e-4);return (pI(x+.5*w,d)-pI(x-.5*w,d))/w;}
 float gline(float x,float hw,float w){return fpulse(x+hw,2.*hw,w);}
@@ -1407,7 +1407,7 @@ vec3 godrays(vec3 ro,vec3 rd,float tmax){
    if(uSpot.w>.004){vec3 d;float dl;float c=spotCone(q,d,dl);sp+=c*step(q.y,2.36)/(1.+dl*dl);}}}
  a/=float(GR_N);sp/=float(GR_N);
  float ph=.22+.78*pow(max(dot(rd,LDIR),0.),4.);
- return KEY*a*ph*GR_STR*tm/(tm+2.)*(1.-.5*uDim)+vec3(1.,.84,.62)*sp*uSpot.w*.42;}
+ return KEY*a*ph*GR_STR*tm/(tm+2.)+vec3(1.,.84,.62)*sp*uSpot.w*.42;}
 /* motes: a little dust hanging in the air of the room, only there where the beam finds it */
 vec3 motes(vec3 ro,vec3 rd,float tmax){
  vec3 acc=vec3(0.);if(ro.z>WZ)return acc;
@@ -1417,7 +1417,7 @@ vec3 motes(vec3 ro,vec3 rd,float tmax){
   vec2 o=.2+.6*vec2(h2(c+2.7+fi),h2(c+6.1+fi))+.1*vec2(sin(uT*.31+hs*40.),cos(uT*.27+hs*31.));
   float r=.0085+.006*h2(c+9.3),e=length(f-o)/r;
   acc+=exp(-e*e)*aperture(q)*(.2+.8*hs*hs)*vec3(1.,.70,.40);}
- return acc*.85*(1.-.6*uDim);}
+ return acc*.85;}
 /* what a surface with a finish sees of the window: the ring's light, pulled long towards you the way a low sun is on water */
 vec3 paneGlow(vec3 p,vec3 r,float ro,float pull){
  if(r.z<.02)return vec3(0.);
@@ -1439,7 +1439,7 @@ void main(){
  vec3 col,n=vec3(0.);float m=0.,dep=FAR,em=0.;
  if(hit){
   vec3 p=ro+rd*t;m=h.y;dep=t;n=calcN(p);
-  PXI=1.4*t/(uRes.y*uFocal);PXW=PXI/max(abs(dot(n,rd)),.08);
+  PXI=1.4*uFoot*t/(uRes.y*uFocal);PXW=PXI/max(abs(dot(n,rd)),.08);
   vec3 alb=albedo(m,p,n);
   float ndl=dot(n,LDIR),k=0.;
   float ap=ndl>0.?aperture(p)*smoothstep(0.,.12,ndl):0.,nv=max(dot(n,-rd),0.),spotC=0.,spotV=1.,occ=1.;
@@ -1464,8 +1464,8 @@ void main(){
     float v=softsh(o,d,mt);
     if(i==0)k=ap*v;else spotV=v;}
   k=smoothstep(.04,.91,k)*(.2+.8*max(ndl,0.));
-  float ao=calcAO(p,n),lit=1.-0.60*uDim;
-  vec3 prac=practical(p,n)*(1.-.5*uDim);
+  float ao=calcAO(p,n);
+  vec3 prac=practical(p,n);
   float s=sessOf(m);
   float wrap=.5+.5*dot(n,LDIR);
   /* the whole pane as one soft amber lamp: strong beside the glass, almost nothing by the time it reaches you */
@@ -1482,28 +1482,28 @@ void main(){
    float foot=length(vec2(abs(p.x)-.875,abs(p.z-.32)-.385));
    contact=1.-deckUp*(.53*sofa+.25*desk+.41*exp(-36.*foot));
   }
-  vec3 sun=KEY*k*lit;
-  vec3 ls=AMB*mix(.62,1.,uLights)*(.70+.30*n.y)*mix(0.48,1.,ao)*lit+(pane+bounce)*mix(.4,1.,ao)*lit+KEY*FILLK*wrap*wrap*ao*lit+sun+prac*mix(.5,1.,ao);
-  if(spotC>.002){vec3 q=vec3(1.,.84,.62)*spotC*max(dot(n,-sd)*.86+.14,0.)*(.1+.9*spotV)*uSpot.w*4.6/(1.+.42*sl*sl);
+  vec3 sun=KEY*k;
+  vec3 ls=AMB*mix(.40,1.,uLights)*(.70+.30*n.y)*mix(0.56,1.,ao)+(pane+bounce)*mix(.4,1.,ao)+KEY*FILLK*wrap*wrap*ao+sun+prac*mix(.5,1.,ao);
+  if(spotC>.002){vec3 q=vec3(1.,.84,.62)*spotC*max(dot(n,-sd)*.86+.14,0.)*(.1+.9*spotV)*uSpot.w*3.1/(1.+.42*sl*sl);
    prac+=q;ls+=q*mix(.5,1.,ao);}
   col=alb*ls*max(.17,contact)*mix(.7,1.,ao);
   vec3 vv=-rd;
   // Sealed deck: worn dull along the traffic lines, still wet-looking between them. It carries the ring back to you.
-  if(deck)col+=paneGlow(p,normalize(ray+vec3((n2(p.xz*vec2(110.,13.))-.5)*.035,0.,0.)),.34-.2*gloss,.085)*(.05+.95*pow(1.-nv,4.))*gloss*(.25+.75*occ)*contact*1.7*lit;
+  if(deck)col+=paneGlow(p,normalize(ray+vec3((n2(p.xz*vec2(110.,13.))-.5)*.035,0.,0.)),.34-.2*gloss,.085)*(.05+.95*pow(1.-nv,4.))*gloss*(.25+.75*occ)*contact*1.7;
   float shn=sheenOf(m);if(shn>0.)col+=alb*shn*pow(1.-nv,2.5)*(AMB+pane*1.6+sun*1.3+prac*1.2);
   vec2 sp=specOf(m);
   if(m==100.&&n.y>.9)sp=vec2(.16,30.);
   if(sp.x>0.){float fr=.22+.78*pow(1.-nv,5.);
    vec3 refl=reflect(rd,n);
    col+=sun*sp.x*fr*pow(max(dot(n,normalize(LDIR+vv)),0.),sp.y)*1.5;
-   if(m!=100.)col+=paneGlow(p,refl,.42-min(sp.y,90.)*.004,.55)*sp.x*(.18+.82*pow(1.-nv,4.))*1.35*mix(.4,1.,ao)*lit;
+   if(m!=100.)col+=paneGlow(p,refl,.42-min(sp.y,90.)*.004,.55)*sp.x*(.18+.82*pow(1.-nv,4.))*1.35*mix(.4,1.,ao);
    col+=(prac*1.6+AMB*.2)*sp.x*fr*pow(max(dot(n,normalize(vec3(0.,1.,0.)+vv)),0.),sp.y*.5);}
   if(m==14.||m==205.||m==45.){
    vec3 refl=reflect(rd,n);
-   col+=vec3(.10,.15,.22)*(.07+.6*pow(1.-nv,2.5))*smoothstep(-.16,.65,refl.y)*lit;
+   col+=vec3(.10,.15,.22)*(.07+.6*pow(1.-nv,2.5))*smoothstep(-.16,.65,refl.y);
    col+=vec3(.2,.11,.05)*pow(max(dot(refl,normalize(vec3(.4,.75,.29))),0.),20.);}
   vec3 e=emis(m,p,n);col+=e;em=max(e.r,max(e.g,e.b));
-  col=mix(col,HAZE*lit,1.-exp(-max(t-HZ0,0.)*HZK));
+  col=mix(col,HAZE,1.-exp(-max(t-HZ0,0.)*HZK));
   // Eyes settle into the warm cabin after the bright limb of the disk.
   if(ro.z<WZ)col*=mix(vec3(.52,.63,.76),vec3(1.),smoothstep(.06,3.9,WZ-ro.z));
   }else{
@@ -1538,8 +1538,8 @@ void main(){
    float fairy=length(vec2(mod(refl.x+.139,.278)-.139,refl.y-2.19-.053*cos(refl.x*6.)));
    float glints=exp(-fairy*26.)+exp(-abs(refl.y-2.42)*37.)*.12;
    col*=vec3(.955,.98,1.)-edge*.12;
-   col+=vec3(.12,.17,.25)*(.16*haze+.05*speck+.10*edge+.05*pow(1.-rd.z,2.))*(1.-.5*uDim);
-   col+=vec3(.96,.66,.38)*(.03*lamp+.13*glints)*uLights*(1.-.6*uDim);
+   col+=vec3(.12,.17,.25)*(.16*haze+.05*speck+.10*edge+.05*pow(1.-rd.z,2.));
+   col+=vec3(.96,.66,.38)*(.03*lamp+.13*glints)*uLights;
   }
   em=max(col.r,max(col.g,col.b));
  }
@@ -1574,8 +1574,8 @@ ${HOLE}
 #define RING 12.
 /* the light plan: one amber key (the disk, through the glass), cool shadow for everything it misses, lamps as small warm pools */
 const vec3 HAZE=vec3(.075,.085,.12);
-const vec3 AMB=vec3(0.391,0.444,0.577);
-const vec3 KEY=vec3(5.8,3.07,1.34);
+const vec3 AMB=vec3(0.658,0.733,0.923);
+const vec3 KEY=vec3(6.38,3.38,1.47);
 const float FILLK=.027;
 const float WZ=2.6;
 const vec3 WC=vec3(0.,1.25,2.6);
@@ -2377,11 +2377,11 @@ vec3 emis(float m,vec3 p,vec3 n){
  if(m==113.)return vec3(1.,.80,.5)*4.2;
  return vec3(0.);}
 vec3 practical(vec3 p,vec3 n){
- vec3 c=pl(p,n,vec3(0.,2.4,clamp(p.z,-4.2,2.2)),vec3(1.,.80,.58)*0.067,2.)*uLights;
+ vec3 c=pl(p,n,vec3(0.,2.4,clamp(p.z,-4.2,2.2)),vec3(1.,.80,.58)*0.094,2.)*uLights;
  float lz=clamp(p.z,-3.6,2.4);
  /* the bulbs hang in swags between the rails, so their light pools in warm patches along the room rather than one even wash */
  float sw=.75+.25*sin(lz*5.2);
- c+=(pl(p,n,vec3(-1.3,2.25,lz),vec3(1.,.60,.31)*0.644*sw,.72)+pl(p,n,vec3(1.3,2.25,lz),vec3(1.,.60,.31)*0.644*sw,.72))*uLights;
+ c+=(pl(p,n,vec3(-1.3,2.25,lz),vec3(1.,.62,.34)*0.902*sw,.72)+pl(p,n,vec3(1.3,2.25,lz),vec3(1.,.62,.34)*0.902*sw,.72))*uLights;
  c+=pl(p,n,vec3(2.05,1.95,1.45),vec3(1.,.62,.33)*.34,.8)*uLights;   /* the tail of the string reaches the stereo corner */
  vec3 light=vec3(-2.82,1.32,.77);
  float cone=smoothstep(.54,.88,dot(normalize(p-light),vec3(.24,-.96,-.08)));
@@ -2616,7 +2616,7 @@ void main(){
  eb*=mix(1.,.4,smoothstep(4.,25.,d0));
  /* painted background: a slight brush wobble on the sampling, none on cels */
  vec2 wob=vec2(0.);
- vec2 ca=(uv-.5)*.0006;
+ vec2 ca=(uv-.5)*.0003;
  vec3 c=vec3(texture(tC,u+wob+ca).r,texture(tC,u+wob).g,texture(tC,u+wob-ca).b);
 #ifdef FLOATBUF
  /* light, then lens, then film: the veil around bright things is added while the light is still open-ended */
@@ -2636,7 +2636,7 @@ void main(){
   /* the stock: shadows lean teal, highlights lean straw, corners fall away */
   c*=mix(vec3(.90,1.,1.13),vec3(1.025,1.,.95),smoothstep(.02,.62,lum));
   c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.07);
-  vec2 v=uv-.5;c*=1.-0.31*pow(length(v*vec2(1.,1.08))*1.32,2.8);
+  vec2 v=uv-.5;c*=1.-0.21*pow(length(v*vec2(1.,1.08))*1.32,2.8);
   c=c*.988+vec3(.0045,.0065,.0115);
  }else{
   float e=max(eb,es);
@@ -2681,18 +2681,19 @@ const SC=[{key:'ship',glsl:G_SHIP,far:80,cam:{p:[.15,1.72,-4.2],t:[0.,1.05,2.6],
    Whatever the trace gets wrong (things that moved, edges uncovered) is clamped to what's around it now. */
 const RESOLVE=`#version 300 es
 precision highp float;
-uniform sampler2D tCur,tHist,tDep;
-uniform vec2 uRes,uSrc,uJit,uCS,uCJ;
-uniform float uK,uG,uGS,uWMax,uWEnc,uReset,uClamp,uFar,uCF,uPF,uDPhi;
+uniform sampler2D tCur,tHist,tDep,tPD;
+uniform vec2 uRes,uSrc,uJit,uCS,uCJ,uPJ,uPS;uniform float uWk;
+uniform float uG,uGS,uWMax,uWEnc,uReset,uClamp,uFar,uCF,uPF,uDPhi,uPDok,uLoose;
 uniform vec3 uCP,uCT,uPP,uPT;
 out vec4 o;
-float LD(ivec2 p){vec4 v=texelFetch(tDep,p,0);
+float UD(float v){
 #ifdef FLOATBUF
- return v.w;
+ return v;
 #else
- return exp(v.w*log(1.+uFar))-1.;
+ return exp(v*log(1.+uFar))-1.;
 #endif
 }
+float LD(ivec2 p){return UD(texelFetch(tDep,p,0).w);}
 /* catmull-rom from five bilinear taps: resampling history every frame this way keeps it sharp */
 vec4 hist(vec2 pos){
  vec2 t1=floor(pos-.5)+.5,f=pos-t1;
@@ -2707,15 +2708,17 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy);
  /* the new frame here: the nine samples around this pixel, each by how far off it landed. A smooth curve through them, so
     however few there are, an edge comes out soft and never as a row of dots */
  ivec2 ip=ivec2(floor(fp)),lim=ivec2(uSrc)-1,ic=ivec2(floor(fc)),lc=ivec2(uCS)-1;
- vec3 c=vec3(0.),cs=vec3(0.),mn=vec3(1e9),mx=vec3(-1e9),s1=vec3(0.),s2=vec3(0.);float z=1e9,g=0.,gs=0.;
+ vec3 c=vec3(0.),cs=vec3(0.),mn=vec3(1e9),mx=vec3(-1e9),s1=vec3(0.),s2=vec3(0.);float z=1e9,zf=0.,g=0.,gs=0.;
  for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){ivec2 e=ivec2(i,j);
   vec3 k=texelFetch(tCur,clamp(ic+e,ivec2(0),lc),0).rgb;vec2 d=vec2(ic+e)+.5-fc;float a=exp(-dot(d,d)*uG);
-  c+=k*a;g+=a;a=exp(-dot(d,d)*uGS);cs+=k*a;gs+=a;mn=min(mn,k);mx=max(mx,k);s1+=k;s2+=k*k;z=min(z,LD(clamp(ip+e,ivec2(0),lim)));}
+  c+=k*a;g+=a;a=exp(-dot(d,d)*uGS);cs+=k*a;gs+=a;mn=min(mn,k);mx=max(mx,k);s1+=k;s2+=k*k;float ld=LD(clamp(ip+e,ivec2(0),lim));z=min(z,ld);zf=max(zf,ld);}
  /* the sky never holds still, so it never gets the many frames the sharper filter counts on: it keeps the soft one, and takes
     every frame alike */
- bool sky=z>uFar*.98;c=sky?cs/gs:c/g;
- vec2 dd=fract(fp)-.5;float w=sky?.75:exp(-dot(dd,dd)*uK);
- if(uReset>.5){o=vec4(c,w/uWEnc);return;}
+ bool sky=z>uFar*.98;cs/=gs;c=sky||g<1e-6?cs:c/g;
+ /* a frame weighs one on average, and most where a sample fell right on this pixel: with a narrow filter that is what lets a
+    few small frames add up to one at the screen's own resolution */
+ float w=sky?1.:g*uG/3.14159;
+ if(uReset>.5){o=vec4(cs,min(w,1.)/uWEnc);return;}
  vec2 asp=vec2(uSrc.x/uSrc.y,1.),s=(q-.5)*asp;
  vec3 fw=normalize(uCT-uCP),rt=normalize(cross(vec3(0.,1.,0.),fw)),up=cross(fw,rt);
  vec3 rd=normalize(fw*uCF+rt*s.x+up*s.y);
@@ -2726,17 +2729,27 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy);
  vec3 pf=normalize(uPT-uPP),pr=normalize(cross(vec3(0.,1.,0.),pf)),pu=cross(pf,pr),v=X-uPP;
  float zz=dot(v,pf);
  vec2 hq=zz>.01?vec2(dot(v,pr),dot(v,pu))*uPF/zz/asp+.5:vec2(-1.);
- if(hq.x<0.||hq.y<0.||hq.x>1.||hq.y>1.){o=vec4(c,w/uWEnc);return;}
+ if(hq.x<0.||hq.y<0.||hq.x>1.||hq.y>1.){o=vec4(cs,min(w,1.)/uWEnc);return;}
  vec2 mv=(hq-q)*uRes;float m2=dot(mv,mv);
  vec4 H=m2<1e-4?texelFetch(tHist,p,0):hist(hq*uRes);
  vec3 h=H.rgb;float Wh=min(clamp(H.a,0.,1.)*uWEnc,uWMax);
- /* clamp history to the colours around this pixel now. Held still, the box spans a low-res pixel each way, so the fine
-    detail the frames built up survives it. Moving, it tightens to the pixel's own neighbours and their spread: what
-    the contour lines and newly uncovered edges left behind in history doesn't fit, and is dropped */
+ /* could this spot be seen from there? The last frame's own depth says so. If it could, what was gathered is right, and it is
+    kept through the move with only the grossest misfits cut off: this is what keeps the room sharp while you look around. If it
+    couldn't (something stood in front of it), what history has there belongs to something else. */
+ bool known=m2<=1.;
+ if(!known&&!sky&&uPDok>.5){
+  /* nearest thing around it then against nearest thing around it now. Whole neighbourhoods, or the uncovered strip beside a
+     table leg comes out as a comb; and a floor running away from the eye is allowed its own slope */
+  float want=length(v),lo=1e9,tol=.02*want+.012+min(zf-z,.12*want);ivec2 b=ivec2(floor(hq*uPS-uPJ)),lp=ivec2(uPS)-1;
+  for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++)lo=min(lo,UD(texelFetch(tPD,clamp(b+ivec2(i,j),ivec2(0),lp),0).w));
+  known=abs(want-lo)<tol;
+  if(!known){Wh*=.2;c=cs;w=min(w,1.);}
+  else w*=uWk;}   /* a small frame, drawn in a hurry, adds little to what is already sharp */
  if(uClamp>.5){
-  if(m2>1.||sky){vec3 mu=s1/9.,sd=sqrt(max(s2/9.-mu*mu,0.));h=clamp(h,max(mn,mu-1.25*sd),min(mx,mu+1.25*sd));}
-  else h=clamp(h,mn-.02,mx+.02);}
- Wh*=mix(1.,.45,smoothstep(.5,8.,sqrt(m2)));   /* history that has travelled far has been resampled more: trust it less */
+  if(sky||!known){vec3 mu=s1/9.,sd=sqrt(max(s2/9.-mu*mu,0.));h=clamp(h,max(mn,mu-1.25*sd),min(mx,mu+1.25*sd));}
+  else{vec3 g=(mx-mn)*.4*uLoose+.02;h=clamp(h,mn-g,mx+g);}}
+ if(sky)Wh=min(Wh,14.)*mix(1.,.45,smoothstep(.5,8.,sqrt(m2)));
+ else Wh*=mix(1.,.8,smoothstep(1.,24.,sqrt(m2)));   /* resampled over a long way: trust it a little less */
  float Wn=Wh+w;
  o=vec4(max((h*Wh+c*w)/Wn,0.),min(Wn,uWMax)/uWEnc);}`;
 /* the last step to the screen: contrast-adaptive sharpening, then the film grain. Once frames have piled up the image is
@@ -2749,7 +2762,7 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy);
 const FINAL=`#version 300 es
 precision highp float;
 uniform sampler2D tS,tD,tP;uniform float uMix,uSharp,uGrain,uSeed,uFar,uWarp,uCF,uNF,uOff;
-uniform vec2 uRes,uSrc;uniform vec3 uCP,uCT,uNP,uNT;
+uniform vec2 uRes,uSrc;uniform vec3 uCP,uCT,uNP,uNT;uniform float uFine;
 out vec4 o;
 float DD(ivec2 p){float v=texelFetch(tD,clamp(p,ivec2(0),ivec2(uSrc)-1),0).w;
 #ifdef FLOATBUF
@@ -2774,15 +2787,67 @@ vec2 seen(vec2 q){
   s+=q-g;}
  return clamp(s,vec2(0.),vec2(1.));}
 vec4 T(vec2 p){vec4 c=texture(tS,p/uRes);return uMix<.999?mix(texture(tP,p/uRes),c,uMix):c;}
+/* between pixels, a plain bilinear read is a small blur, and the head never quite stops: catmull-rom keeps the edge */
+vec3 TC(vec2 pos){
+ vec2 t1=floor(pos-.5)+.5,f=pos-t1;
+ vec2 w0=f*(-.5+f*(1.-.5*f)),w1=1.+f*f*(-2.5+1.5*f),w2=f*(.5+f*(2.-1.5*f)),w3=f*f*(-.5+.5*f);
+ vec2 w12=w1+w2,t0=t1-1.,t3=t1+2.,tm=t1+w2/w12;
+ float a=w12.x*w0.y,b=w0.x*w12.y,c=w12.x*w12.y,d=w3.x*w12.y,e=w12.x*w3.y;
+ return (T(vec2(tm.x,t0.y)).rgb*a+T(vec2(t0.x,tm.y)).rgb*b+T(tm).rgb*c+T(vec2(t3.x,tm.y)).rgb*d+T(vec2(tm.x,t3.y)).rgb*e)/(a+b+c+d+e);}
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-void main(){vec2 p=gl_FragCoord.xy;if(uWarp>.1)p=seen(p/uRes)*uRes;
- vec3 c=T(p).rgb;float f=uOff;
+#ifdef SHEET
+in vec2 vS,vG;uniform float uStep;
+/* where the sheet is pulled wide it hangs between something near and what stood behind it: show what stood behind, clear of the edge and its soft rim */
+vec2 onSheet(){
+ vec2 a=dFdx(vG)*uRes,e=dFdy(vG)*uRes;float pull=1.-smoothstep(.22,.55,abs(a.x*e.y-a.y*e.x));
+ if(pull<=0.)return vS*uRes;
+ int st=int(uStep);ivec2 b=ivec2(floor((vG*uSrc-.5)/uStep+.5))*st,n=b,f=b;float lo=1e9,hi=-1.;
+ for(int k=0;k<9;k++){ivec2 t=b+ivec2(k%3-1,k/3-1)*st;float d=DD(t);if(d<lo){lo=d;n=t;}if(d>hi){hi=d;f=t;}}
+ if(hi<lo*1.04)return vS*uRes;
+ ivec2 c=f+sign(f-n)*2;if(DD(c)<hi*.8){c=f+sign(f-n);if(DD(c)<hi*.8)c=f;}
+ return mix(vS,(vec2(c)+.5)/uSrc,smoothstep(0.,.5,pull))*uRes;}
+#endif
+void main(){vec2 p=gl_FragCoord.xy;
+#ifdef SHEET
+ p=onSheet();
+#else
+ if(uWarp>.1)p=seen(p/uRes)*uRes;
+#endif
+
+ vec3 c=uFine>.5&&uWarp>.1?max(TC(p),0.):T(p).rgb;float f=uOff;
  vec3 n=T(p+vec2(0.,f)).rgb,s=T(p-vec2(0.,f)).rgb,e=T(p+vec2(f,0.)).rgb,w=T(p-vec2(f,0.)).rgb;
  vec3 mn=min(c,min(min(n,s),min(e,w))),mx=max(c,max(max(n,s),max(e,w)));
  vec3 amp=sqrt(clamp(min(mn,1.-mx)/max(mx,1e-4),0.,1.));
  vec3 wt=-amp*uSharp;
  vec3 r=clamp((c+(n+s+e+w)*wt)/(1.+4.*wt),0.,1.);
  o=vec4(r+(h2(gl_FragCoord.xy+uSeed*91.7)-.5)*uGrain,1.);}`;
+/* Between two finished frames the camera has moved on. The last frame is laid out as a sheet, a point to a pixel, each pushed back as far
+   as what it shows, and the sheet is looked at from where the camera is now. It has no holes, and nothing on it can turn up twice. */
+const SHEETV=`#version 300 es
+precision highp float;precision highp int;
+uniform sampler2D tD;uniform vec2 uSrc,uRes;uniform float uFar,uCF,uNF,uStep;uniform vec3 uCP,uCT,uNP,uNT;
+out vec2 vS,vG;   /* where to read, and where on the sheet */
+float DD(ivec2 p){float v=texelFetch(tD,p,0).w;
+#ifdef FLOATBUF
+ return v;
+#else
+ return exp(v*log(1.+uFar))-1.;
+#endif
+}
+void main(){
+ ivec2 n=ivec2(ceil((uSrc-1.)/uStep)),g=ivec2(gl_VertexID>>1,gl_InstanceID+1-(gl_VertexID&1)),i=min(g*int(uStep),ivec2(uSrc)-1);
+ vec2 s=(vec2(i)+.5)/uSrc;
+ /* the rim hangs over the sides of the picture, or a turn of the head would show where it ends */
+ s+=.25*(vec2(equal(g,n))-vec2(equal(g,ivec2(0))));vS=vG=s;
+ /* right beside something near, a far pixel has a little of its colour in it. Once the two part, that is a dotted line in the air: read past it */
+ float d=DD(i),part=min(1.,length(uNP-uCP)*20.);ivec2 m=ivec2(uSrc)-1,to=ivec2(0);
+ for(int k=0;k<8;k++){ivec2 o=ivec2(1-(k&2),0);if((k&1)==1)o=o.yx;if(k>3)o*=2;if(DD(clamp(i+o,ivec2(0),m))<d*.8)to-=sign(o);}
+ if(to!=ivec2(0)&&DD(clamp(i+to*2,ivec2(0),m))>d*.8)vS+=vec2(to*2)*part/uSrc;
+ vec2 asp=vec2(uRes.x/uRes.y,1.),a=(s-.5)*asp;
+ vec3 cf=normalize(uCT-uCP),cr=normalize(cross(vec3(0.,1.,0.),cf)),cu=cross(cf,cr);
+ vec3 nf=normalize(uNT-uNP),nr=normalize(cross(vec3(0.,1.,0.),nf)),nu=cross(nf,nr);
+ vec3 X=uCP+normalize(cf*uCF+cr*a.x+cu*a.y)*d-uNP;float w=dot(X,nf);
+ gl_Position=vec4(vec2(dot(X,nr),dot(X,nu))*2.*uNF/asp,w-.04,w);}`;
 /* ================= GL setup ================= */
 const Q=new URLSearchParams(location.search);
 const SHOT=Q.has('shot');let shotWait=null,shotPre=null;
@@ -2852,7 +2917,7 @@ function linked(P){
 
 const progs=[];
 function want(i){const pre=(SHOT&&Q.get('mask')==='1'?'#define NOOUTSIDE\n':'')+(Q.has('breakq')&&QUAL<+Q.get('breakq')?'#error testing the fallback\n':'');if(!progs[i])progs[i]=startProg(withDef(HEAD+pre+SC[i].glsl+TAIL));return progs[i]}
-let comp=null,rsv=null,fin=null,dwn=null,upp=null;
+let comp=null,rsv=null,fin=null,sheet=null,dwn=null,upp=null;
 
 const vao=gl&&gl.createVertexArray();
 /* fb is the last finished frame, fbB the one being drawn */
@@ -2883,8 +2948,10 @@ function mkPair(w,h){const a=mkSet(w,h);return {a,b:SHOT||RM?a:mkSet(w,h),glow:m
 function use(k){if(sets[which]){sets[which].a=fb;sets[which].b=fbB}which=k;({a:fb,b:fbB,glow}=sets[k]);job=null}
 function mkFB(w,h){
   if(fb){sets[which].a=fb;sets[which].b=fbB;band=band.map(v=>v*w/bandW)}
-  sets.forEach(drop);bandW=w;const k=Math.max(.42,Math.min(1,.26*cssW/w),Math.sqrt(26/(costRow()*h)));
-  sets=[mkPair(w,h)];if(!SHOT&&!RM&&k<.92)sets.push(mkPair(Math.round(w*k),Math.round(h*k)));
+  sets.forEach(drop);depFB=null;bandW=w;if(!booted&&wasU&&!SHOT)band=band.fill(wasU*w/1e6);   /* been here before: count on the same speed until it is measured */
+  /* by how long each may take: three refreshes for one, a refresh and a half for the other */
+  const all=costRow()*h,k1=Math.max(.36,Math.min(1,.26*cssW/w),Math.sqrt(27/all)),k2=Math.max(.27,Math.min(1,.2*cssW/w),Math.sqrt(14/all));
+  sets=[mkPair(w,h)];if(!SHOT&&!RM&&k1<.92){sets.push(mkPair(Math.round(w*k1),Math.round(h*k1)));if(k2<k1*.85)sets.push(mkPair(Math.round(w*k2),Math.round(h*k2)))}
   which=0;fb=null;({a:fb,b:fbB,glow}=sets[0]);job=null;shown=null}
 function mkGlow(w,h){
   const glow=[];if(!FLT)return glow;
@@ -2910,7 +2977,7 @@ function spill(){
   gl.disable(gl.BLEND);return 1}
 /* the composite (as large as the frame it is made from; the blueprint is drawn at screen size) and the two full-resolution
    history frames. calmN counts the frames since the eye last moved. */
-let post=null,hist=[null,null],taaN=0,calmN=0,convV=0,jitN=0,taaFlip=0,prevCam=null,histHDR=null;
+let depFB=null,post=null,hist=[null,null],taaN=0,calmN=0,litN=0,convV=0,jitN=0,taaFlip=0,prevCam=null,histHDR=null;
 const HALF=gl&&(FLT||!!gl.getExtension('EXT_color_buffer_half_float'));
 /* kind: 0 the composite, 1 history (half float if this GPU can render to it) */
 function mkRT(w,h,kind){
@@ -2931,11 +2998,14 @@ const halton=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b)}re
 const SMAX=Math.min(window.devicePixelRatio||1,2),COARSE=matchMedia('(pointer:coarse)').matches;
 /* start at the size that suited this GPU last time, if it has been here before */
 const wasU=(()=>{try{return +localStorage.getItem('kx.u')||0}catch(e){return 0}})();
+/* showMs: what it costs just to put a picture up; dCap: the most screen pixels to a page pixel that leaves time for anything else */
+let showMs=3,dCap=2;
 let cssW=1,cssH=1,scale=+(Q.get('scale')||(SHOT?Math.max(.7,SMAX*(COARSE?.5:.68)):wasU?Math.max(.36,Math.min(SMAX,Math.sqrt(54e6/wasU/(innerWidth*innerHeight||1)))):Math.max(.6,SMAX*.45)));
 function resize(){
   cssW=Math.max(1,innerWidth);cssH=Math.max(1,innerHeight);
   if(still)return;
-  const d=scope?Math.min(window.devicePixelRatio||1,1.5)*.8:Math.min(window.devicePixelRatio||1,2);
+  /* the telescope draws every screen pixel afresh each time: all of them where the GPU has the time, fewer where it hasn't */
+  const r2=Math.min(window.devicePixelRatio||1,dCap),d=scope?SHOT||unit()>260?Math.min(r2,1.5)*.8:unit()>130?r2*.8:r2:r2;
   const W=Math.round(cssW*d),H=Math.round(cssH*d),fit=!hist[0]||cv.width!==W||cv.height!==H;
   if(fit){cv.width=W;cv.height=H}
   mkFB(Math.max(8,Math.round(cssW*scale)),Math.max(8,Math.round(cssH*scale)));
@@ -2967,7 +3037,8 @@ function approach(k){
   return {p,t,lens:1.15-.26*blend(.16,.64)+.11*settle}}
 const OBJ={1:[-2.62,1.36,1.8,.6],2:[2.82,1.,1.85,.6],3:[-2.75,1.1,.6,.56],5:[3.05,1.45,.25,.5],6:[.55,1.08,-.03,.62],7:[-2.05,.85,2.12,.66],11:[-3.15,1.62,-.6,.58],12:[1.02,.02,-1.42,.47]};
 const lerp3=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
-const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+/* no faster in the middle than it has to be: at a run there is nothing to see */
+const ease=k=>k*k*k*(k*(6*k-15)+10);
 /* the tape corner's measurements, in tenths of a metre from the middle of the cabinet's top edge (see SO in the shader). The
    room, the close-up and the buttons are all laid out from these. A tall screen gets a taller recorder with its keys in a
    row of their own, and a second shelf, so that nothing has to be smaller than a fingertip. */
@@ -3013,20 +3084,20 @@ const sameCam=(a,b)=>!!a&&Math.abs(a.f-b.f)<1e-4&&[0,1,2].every(i=>Math.abs(a.p[
 function goTo(s,then){spotHold=s;setHover(0,'idx');document.body.classList.add('away');camTo(objPose(s),RM?1:780,then,1)}
 function comeBack(then){spotHold=0;document.body.classList.remove('away');camTo({p:[...ROOM.p],t:[...ROOM.t]},RM?1:900,then,0)}
 
-/* ================= the follow spot: the room's lamps sink and one light swings over to whatever you're pointing at ================= */
-const EXPO=+(Q.get('ex')||1.12);
+/* ================= the follow spot: one light swings over to whatever you're pointing at; the rest of the room stays as bright as it was ================= */
+const EXPO=+(Q.get('ex')||1.20);
 /* where the annotation line leaves the thing, when its middle would put the words on top of it */
 const TIP_AT={5:[3.1,1.86,1.42],2:[2.72,1.34,1.95]};
 const AT={1:[-2.6,1.34,1.76],2:[2.8,.98,1.85],3:[-2.72,1.12,.6],4:[1.24,1.16,1.8],5:[3.1,1.42,.2],6:[.55,1.08,-.03],7:[-2.05,.82,2.12],8:[-.2,.78,-.1],9:[1.3,2.2,.6],10:[0,1.28,2.6],11:[-3.12,1.5,-.6]};
 const SPOTTED=s=>AT[s]&&s!==9&&s!==10;
-let spotP=[0,1,1],spotW=0,dimV=0,hoverK=0,spotHold=0,lampT=0,lampLive=false;
+let spotP=[0,1,1],spotW=0,hoverK=0,spotHold=0,lampT=0,lampLive=false;
 function lamp(now){
   const dt=Math.min(.6,(now-lampT)/1000);lampT=now;   /* by the clock: with few frames a second it has to get there in as few */
-  const s=spotHold||hover,on=SPOTTED(s)?1:0,P=AT[s],dT=on?1:s===10?.8:0,k=r=>RM||SHOT?1:1-Math.exp(-dt*r);
+  const s=spotHold||hover,on=SPOTTED(s)?1:0,P=AT[s],k=r=>RM||SHOT?1:1-Math.exp(-dt*r);
   if(on){const q=spotW<.02?1:k(7.5);spotP=spotP.map((v,i)=>v+(P[i]-v)*q)}
-  spotW+=(on-spotW)*k(on?5:4);dimV+=(dT-dimV)*k(on?4.2:2.6);hoverK+=((hover?1:0)-hoverK)*k(8);
-  lampLive=Math.abs(on-spotW)>.004||Math.abs(dT-dimV)>.004||(on&&P.some((v,i)=>Math.abs(v-spotP[i])>.004));
-  if(!lampLive){spotW=on;dimV=dT}}
+  spotW+=(on-spotW)*k(on?5:4);hoverK+=((hover?1:0)-hoverK)*k(8);
+  lampLive=Math.abs(on-spotW)>.004||(on&&P.some((v,i)=>Math.abs(v-spotP[i])>.004));
+  if(!lampLive)spotW=on}
 
 function pickAt(x,y){
   if(!shown)return hover;
@@ -3079,9 +3150,10 @@ function ready(){
   if(!comp)comp=startProg(withDef(COMP));
   if(!rsv)rsv=startProg(withDef(RESOLVE));
   if(!fin)fin=startProg(withDef(FINAL));
+  if(!sheet&&!RM)sheet=startProg(withDef(FINAL).replace('\n','\n#define SHEET\n'),withDef(SHEETV));
   if(!dwn){dwn=startProg(DOWN,VSUV);upp=startProg(UP,VSUV)}
   if(comp.bad){failGL(comp);return false}
-  const cOK=linked(comp),rOK=linked(rsv)||rsv.bad,fOK=linked(fin)||fin.bad,gOK=(linked(dwn)||dwn.bad)&&(linked(upp)||upp.bad);
+  const cOK=linked(comp),rOK=linked(rsv)||rsv.bad,fOK=(linked(fin)||fin.bad)&&(RM||linked(sheet)||sheet.bad),gOK=(linked(dwn)||dwn.bad)&&(linked(upp)||upp.bad);
   return cOK&&rOK&&fOK&&gOK}
 /* ================= a frame, in slices =================
    The room takes this GPU tens of milliseconds. Sent as one piece it would block everything else on the page for that long,
@@ -3090,6 +3162,8 @@ function ready(){
    While you stand still hardly anything in the room changes except the view outside. Where a whole frame is a lot to ask,
    each turn then redraws only the window (and the television, if it's on) plus one tile of the rest, and keeps everything
    else as it stood. A slow GPU gets a sharp room that way instead of a small one. */
+/* how much longer frames take than their own cost says: 1 with the machine to ourselves, 2 with half of it */
+let lag=1;
 let job=null,shown=null,whole=true,band=Array(12).fill(.05),tick=16.7,fence=null,fenceN=0;
 let begunAt=0;
 function begin(t,{p:cp,t:ct,f},parts){
@@ -3108,8 +3182,11 @@ function begin(t,{p:cp,t:ct,f},parts){
   if(u.uFlick)gl.uniform1f(u.uFlick,flick);
   if(u.uHover)gl.uniform1f(u.uHover,mode?0:hover);gl.uniform1f(u.uFocal,f);
   lamp(performance.now());
-  if(u.uSpot)gl.uniform4f(u.uSpot,spotP[0],spotP[1],spotP[2],spotW);if(u.uDim)gl.uniform1f(u.uDim,dimV);
+  if(u.uSpot)gl.uniform4f(u.uSpot,spotP[0],spotP[1],spotP[2],spotW);
   if(u.uJit)gl.uniform2f(u.uJit,jit[0],jit[1]);
+  /* how wide a dot the fine patterns (print, weave, seams) are drawn for: a dot of this frame, or, once frames are adding up, one of
+     the screen's, or the lettering on the tapes would be smoothed away before it ever got there */
+  if(u.uFoot){const s=Math.min(1,b.w/cv.width);gl.uniform1f(u.uFoot,rsv.bad||SHOT&&!Q.has('aa')?1:Math.max(.28,s+(1-s)*.45*(1-Math.min(1,calmN/5))))}
   gl.uniform3fv(u.uCamPos,cp);gl.uniform3fv(u.uCamTgt,ct);gl.uniform1i(u.uZero,0);
   /* the TV in the room is off until a tape goes in; then it shows what the tape shows, whether or not you're standing at it */
   const tvLive=tvTape>=0&&tvState!=='stop';
@@ -3132,7 +3209,7 @@ function begin(t,{p:cp,t:ct,f},parts){
   gl.uniform3fv(u.uLabel,recCur<0?[0,0,0]:hexRGB(RECORDS[recCur].c));
   armV+=(armT-armV)*ease(.14);if(Math.abs(armT-armV)<.002)armV=armT;if(u.uArm)gl.uniform1f(u.uArm,armV);
   if(u.uGrow)gl.uniform1f(u.uGrow,plantV);if(u.uSway)gl.uniform1f(u.uSway,swayV);if(u.uLights)gl.uniform1f(u.uLights,lightsV);if(u.uWheel)gl.uniform1f(u.uWheel,wheelV);if(u.uFold)gl.uniform1f(u.uFold,foldV);
-  job={t,cam:{p:[...cp],t:[...ct],f},jit,some:!!parts,parts:parts||[[0,0,b.w,b.h]],k:0,y:parts?parts[0][1]:0,live:!!anim||!!lookDrag}}
+  job={t,cam:{p:[...cp],t:[...ct],f},jit,at:performance.now(),est:0,some:!!parts,parts:parts||[[0,0,b.w,b.h]],k:0,y:parts?parts[0][1]:0,live:!!anim||!!lookDrag}}
 /* the next rows; true once the frame is complete */
 function paint(rows){
   const b=fbB,r=job.parts[job.k],y=job.y,y1=Math.min(r[3],y+rows);
@@ -3202,6 +3279,7 @@ function finish(){
     A.forEach((a,k)=>{gl.readBuffer(a);gl.drawBuffers(A.map((b,i)=>i===k?b:gl.NONE).slice(0,k+1));for(const [a0,b0,a1,b1] of parts)gl.blitFramebuffer(a0,b0,a1,b1,a0,b0,a1,b1,gl.COLOR_BUFFER_BIT,gl.NEAREST)});
     gl.drawBuffers(A)}
   else [fb,fbB]=[fbB,fb];
+  if(job.est)lag+=(Math.max(.8,Math.min(4,(now-job.at)/job.est))-lag)*.25;
   job=null;lastCam={p:cp,t:ct,f};
   /* history is carried across camera moves (the resolve reprojects it); only a jump starts over */
   const pc=prevCam||{p:cp,t:ct,f,time:t},dp=Math.hypot(cp[0]-pc.p[0],cp[1]-pc.p[1],cp[2]-pc.p[2]);
@@ -3245,9 +3323,14 @@ function finish(){
      holds out for closer ones, down to about half a screen pixel, and the picture goes from soft to sharp without ever
      showing where the samples fell. Then how many frames a pixel remembers (more where history is stored in half float: in 8 bits
      small updates round away; and more where it takes more of them to fill in a screen pixel) */
-  const u2=up*up,g0=Math.max(1.7,Math.min(4.4,6.4-2.4*up));
-  gl.uniform1f(r.uK,SHOT?2*u2:1.05*Math.min(u2,1+calmN*.6));gl.uniform1f(r.uG,big?60:g0+Math.max(0,5-g0)*Math.min(1,calmN/(u2*1.5)));
-  gl.uniform1f(r.uGS,big?60:SHOT?4.4:Math.max(2.4,g0));gl.uniform1f(r.uWEnc,SHOT?64:histHDR?32:2.5);gl.uniform1f(r.uWMax,SHOT?64:histHDR?Math.max(12,Math.min(32,u2*3)):2.5);gl.uniform1f(r.uReset,taaN===0?1:0);
+  const u2=up*up,g0=Math.max(1.7,Math.min(4.4,6.4-2.4*up)),gT=Math.max(5,Math.min(22,2.8*u2)),gM=taaN?Math.max(g0,Math.min(5,gT)):g0;
+  /* a light that is on the move leaves no trail: while it does, less is remembered */
+  const turning=lampLive||Math.abs(lightsOn-lightsV)>.01||Math.abs((hover?1:0)-hoverK)>.02;litN=turning?0:litN+1;
+  const keep=SHOT?64:histHDR?Math.min(calmN>2?28:12,5+litN*1.5):2.5,known=!some&&!!prevCam&&!!depFB&&depFB!==fb&&depFB.tag===prevCam;
+  gl.uniform1f(r.uG,big?60:gM+(gT-gM)*Math.min(1,calmN/(u2*1.2)));
+  gl.uniform1f(r.uGS,big?60:SHOT?4.4:Math.max(2.4,g0));gl.uniform1f(r.uWEnc,SHOT?64:histHDR?32:2.5);gl.uniform1f(r.uWMax,keep);gl.uniform1f(r.uReset,taaN===0?1:0);
+  gl.uniform1f(r.uLoose,turning?0:1);gl.uniform1f(r.uPDok,known?1:0);gl.uniform2f(r.uPJ,...(known?prevCam.jit:[0,0]));
+  {const d=known?depFB:fb;gl.uniform2f(r.uPS,d.w,d.h);gl.uniform1f(r.uWk,[1,.3,.16][which]);gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,d.n)}gl.uniform1i(r.tPD,5);gl.activeTexture(gl.TEXTURE0);
   gl.uniform1f(r.uClamp,SHOT?0:1);gl.uniform1f(r.uFar,sc.far);
   gl.uniform3fv(r.uCP,cp);gl.uniform3fv(r.uCT,ct);gl.uniform1f(r.uCF,f);gl.uniform3fv(r.uPP,pc.p);gl.uniform3fv(r.uPT,pc.t);gl.uniform1f(r.uPF,pc.f);
   gl.uniform1f(r.uDPhi,.07*(t-(pc.time==null?t:pc.time)));
@@ -3259,22 +3342,27 @@ function finish(){
   /* a change of light is drawn in a handful of steps on a slow GPU. The picture before is kept and faded out over the
      time the next one will take, so it still comes up evenly. */
   const was=!some&&taaN&&dp<.03&&out===dst?src:null;
-  if(!some||rsv.bad)taaFlip=1-taaFlip;taaN++;jitN++;prevCam={p:[...cp],t:[...ct],f,time:t};
+  if(!some||rsv.bad)taaFlip=1-taaFlip;taaN++;jitN++;prevCam=fb.tag={p:[...cp],t:[...ct],f,time:t,jit};depFB=fb;
   shown={out,was,at:now,span:shown?Math.max(40,Math.min(420,now-shown.at)):40,cam:lastCam,seed:SHOT?3.:(t*12)%97,grain:sc.grain*(up>2.2?.6:1),far:sc.far,fb,full:which===0};
   if(!live)feel()}
 /* the finished frame to the screen, seen from `cam` if the eye has moved since */
 function present(cam,sway){
   const {out,was,cam:c,seed,grain,far,fb}=shown;seenCam=cam||c;shown.k=was?Math.min(1,(performance.now()-shown.at)/shown.span):1;gl.bindVertexArray(vao);
   if(!fin.bad){
-  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.useProgram(fin.p);const fu=fin.u;
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);const laid=cam&&!sway&&sheet&&sheet.ok,P=laid?sheet:fin,fu=P.u;gl.useProgram(P.p);
   gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,fb.n);gl.uniform1i(fu.tD,1);
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,out.t);gl.uniform1i(fu.tS,0);
   gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,(was||out).t);gl.uniform1i(fu.tP,2);gl.uniform1f(fu.uMix,shown.k);gl.activeTexture(gl.TEXTURE0);
-  const up=cv.width/fb.w,n=cam||c,s0=Math.max(.03,.15-Math.max(0,up-1.5)*.12),o0=Math.max(1,Math.min(2.5,up*.5));gl.uniform1f(fu.uSharp,s0+(.14-s0)*convV);gl.uniform1f(fu.uOff,o0+(1-o0)*convV);
+  gl.uniform1f(fu.uFine,sway&&unit()<400?1:0);const up=cv.width/fb.w,n=cam||c,s0=Math.max(.03,.15-Math.max(0,up-1.5)*.12),o0=Math.max(1,Math.min(2.5,up*.5));gl.uniform1f(fu.uSharp,s0+(.14-s0)*convV);gl.uniform1f(fu.uOff,o0+(1-o0)*convV);
   gl.uniform2f(fu.uRes,cv.width,cv.height);gl.uniform2f(fu.uSrc,fb.w,fb.h);gl.uniform1f(fu.uFar,far);gl.uniform1f(fu.uWarp,cam?sway?.5:1:0);
   gl.uniform3fv(fu.uCP,c.p);gl.uniform3fv(fu.uCT,c.t);gl.uniform1f(fu.uCF,c.f);gl.uniform3fv(fu.uNP,n.p);gl.uniform3fv(fu.uNT,n.t);gl.uniform1f(fu.uNF,n.f);
   gl.uniform1f(fu.uGrain,grain);gl.uniform1f(fu.uSeed,seed);
-  gl.drawArrays(gl.TRIANGLES,0,3);
+  if(laid){const st=Math.max(1,Math.ceil(fb.w/860));gl.uniform1f(fu.uStep,st);
+    /* only what faces us: where the sheet folds over itself, its back is never wanted */
+    gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,2*(Math.ceil((fb.w-1)/st)+1),Math.ceil((fb.h-1)/st));
+    gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE)}
+  else gl.drawArrays(gl.TRIANGLES,0,3);
   }else{gl.bindFramebuffer(gl.READ_FRAMEBUFFER,out.f);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,null);
     gl.blitFramebuffer(0,0,out.w,out.h,0,0,cv.width,cv.height,gl.COLOR_BUFFER_BIT,out.w===cv.width?gl.NEAREST:gl.LINEAR);gl.bindFramebuffer(gl.READ_FRAMEBUFFER,null)}}
 /* what is under the mouse */
@@ -3291,7 +3379,12 @@ function draw(t){
       /* given up only on the middle one of at least four: the first strips also pay for the GPU's own compiling, and any machine
          can be busy for a moment while a page opens */
       if(i>2&&!booted&&!Q.has('scale')&&band.slice(0,i+1).sort((x,y)=>x-y)[i>>1]/bandW*cssW*cssH*SMIN*SMIN>HOPELESS){job=null;tooSlow();return false}}}
-  finish();present(null);whole=false;return true}
+  finish();present(null);whole=false;
+  if(!booted&&!SHOT&&!RM&&!fin.bad){const px=()=>{gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px1)};present(lastCam);px();const t0=performance.now();present(lastCam);px();showMs=Math.max(.5,performance.now()-t0)}
+  return true}
+/* asked once, when the page opens */
+function capScreen(){const r=Math.min(window.devicePixelRatio||1,2);if(showMs<8||r<=1)return false;
+  dCap=Math.max(1,r*Math.sqrt(6.5/showMs));showMs*=(dCap/r)**2;return true}
 /* how far above the plane of the disk we are: from almost edge-on (a blade of light with the ring standing over it) to looking down into it */
 const tilt=t=>.115+(.5+.5*Math.sin(t/8-Math.PI/2))*.80;
 function hexRGB(h){return [1,3,5].map(i=>parseInt(h.substr(i,2),16)/255)}
@@ -3312,7 +3405,7 @@ let settle=6,refits=0;
 function adapt(moving){
   if(moving||busy||view||scope||intro){settle=Math.max(settle,3);return}
   if(--settle>0)return;
-  settle=24;if(fitGPU(.22+refits*.15))refits++}
+  settle=24;if(fitGPU(.3+refits*.15))refits++}
 /* a GPU that would need seconds for one frame (usually no GPU at all, just the processor pretending) gets the painted cabin */
 function tooSlow(){console.info('Cabin renderer: too slow for the live room, showing the still one');failGL(null,true)}
 
@@ -3403,7 +3496,7 @@ function setHover(s,src){
   if(s===hover)return;
   hover=s;dirty=true;
   cv.style.cursor=s?'pointer':(scope?'grab':'default');
-  [...idx.children].forEach(b=>b.classList.toggle('on',+b.dataset.s===s));idx.classList.toggle('has',!!s);
+  [...idx.children].forEach(b=>b.classList.toggle('on',+b.dataset.s===s));
   const x=s&&obOf(s);
   if(!x||still||document.body.classList.contains('away')){tip.classList.remove('on');wire.classList.remove('on');return}
   /* a fresh line for each thing: let the last one snap back before drawing the next */
@@ -3607,7 +3700,7 @@ function projAt(P,pose){
   const asp=cssW/cssH,f=portrait()?.76:SC[cur].cam.f*Math.min(1,Math.max(.55,asp/1.6));
   const fw=nrm3(v3(pose.t,pose.p)),rt=nrm3(crs3([0,1,0],fw)),up=crs3(fw,rt),d=v3(P,pose.p),z=dot3(d,fw);
   if(z<.05)return null;return [cssW/2+dot3(d,rt)/z*f*cssH,cssH/2-dot3(d,up)/z*f*cssH]}
-function objRect(F){const pts=F.q().map(P=>projAt(P,F.pose)).filter(Boolean);if(pts.length<4)return null;
+function objRect(F){const pts=F.q().map(P=>projAt(P,F.at||F.pose)).filter(Boolean);if(pts.length<4)return null;
   const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
   return {cx:(l+r)/2,cy:(t+b)/2,w:r-l,h:b-t}}
 /* the transform that puts the anchor over the object */
@@ -3628,13 +3721,24 @@ function viewStart(k,instant){
   if(k==='rec'&&recSounding()&&!curV?.cueing&&needleOn)recSound(.1);
   songSync();
   const f=el.querySelector('[data-close]');if(f&&!instant)f.focus({preventScroll:true})}
+/* walking up to the stereo or the almond, turn so that the one in the room ends up right behind the close-up of it, and there is
+   never a second one looking out from beside it */
+const BEHIND={rec:['#plinth',[2.82,1.,1.85],[0,.04]],almond:['#alBig',[.55,1.08,-.03],[0,0]]};
+function behind(k,el,to){
+  const B=BEHIND[k];if(!B||still)return to;
+  const hid=el.hidden;el.hidden=false;const r=el.querySelector(B[0]).getBoundingClientRect();el.hidden=hid;if(!r.width)return to;
+  const x=(r.left+r.width*(.5+B[2][0])-cssW/2)/cssH,y=(cssH/2-r.top-r.height*(.5+B[2][1]))/cssH,p=to.p;let t=[...to.t];
+  const f=(portrait()?.76:SC[cur].cam.f*Math.min(1,Math.max(.55,cssW/cssH/1.6)))*(to.lens||1);
+  for(let i=0;i<6;i++){const fw=nrm3(v3(t,p)),rt=nrm3(crs3([0,1,0],fw)),up=crs3(fw,rt),d=v3(B[1],p),z=dot3(d,fw);if(z<.05)return to;
+    const ex=dot3(d,rt)/z*f-x,ey=dot3(d,up)/z*f-y,D=Math.hypot(...v3(t,p))/f;t=t.map((v,j)=>v+(rt[j]*ex+up[j]*ey)*D)}
+  return {...to,t}}
 function openView(k,instant){
   const el=VIEWS[k],F=FLIP[k];
   if(k==='wall'&&gl&&!still&&!wallTask)prepareWall();
   if(k==='rec')hifiPrep();if(k==='tv'){tellyPrep();if(telly&&!still){openSet(instant);return}}
   if(instant){view=k;document.body.classList.add('away','viewing');document.body.classList.toggle('vrug',k==='rug');el.hidden=false;el.classList.add('in');viewStart(k,true);return}
   busy=true;spotHold=VK[k]&&k!=='rug'?VK[k]:0;setHover(0,'idx');document.body.classList.add('away');
-  camTo(F.pose,RM?1:1050,()=>{
+  camTo(F.at=behind(k,el,F.pose),RM?1:1050,()=>{
     view=k;el.hidden=false;
     if(k==='book')bookShow(bookCur);if(k==='rec')hifiPlace();
     const fl=RM||still?null:flipFrom(el,F);
@@ -4945,12 +5049,17 @@ addEventListener('resize',()=>{if(view==='wall')wSize()});
 
 /* ================= loop: left alone, the room is drawn on twos, 12 frames a second, like the cel animation it borrows from.
    The moment you move (or the lamp does) it runs as fast as this GPU can keep up with, so nothing you control ever stutters ================= */
-let lastQ=-1,rush=false,lastNow=0,eye=null,speed=0,heldN=0,rest=0;
+let clogN=0,rafAt=0,rafMs=16.7,lastQ=-1,rush=false,lastNow=0,eye=null,speed=0,heldN=0,rest=0;
 const within=(a,b,far)=>{const d=Math.hypot(...v3(b.p,a.p));return d<=far?b:{p:lerp3(a.p,b.p,far/d),t:lerp3(a.t,b.t,far/d),f:a.f+(b.f-a.f)*far/d}};
 let T0=performance.now();
 function loop(now){
   if(still)return;
-  requestAnimationFrame(loop);const s=Math.min(.1,(now-lastNow)/1000);roomStep(now);setStep(now,s)}
+  requestAnimationFrame(loop);
+  /* on a 120 Hz display every other refresh is let go: putting the picture up costs a few milliseconds each time, and at 8 ms a
+     refresh that left the room itself almost none. Sixty even steps a second look smooth; a hundred and twenty starved ones don't. */
+  {const d=now-rafAt;rafAt=now;if(d>3&&d<70)rafMs+=(Math.min(d,34)-rafMs)*(d<rafMs?.2:.002);   /* hardly rises: a busy GPU drops refreshes, and that must not pass for a slower display */
+    if(rafMs<9.5&&now-lastNow<12.5)return}
+  const s=Math.min(.1,(now-lastNow)/1000);roomStep(now);setStep(now,s)}
 function roomStep(now){
   const dt=now-lastNow,s=Math.min(.1,dt/1000),gl60=1-Math.exp(-s*NECK);lastNow=now;
   if(dt>3&&dt<70)tick+=(Math.min(dt,34)-tick)*(dt<tick?.2:.04);   /* the display's own refresh, leaning to the short side */
@@ -4973,26 +5082,31 @@ function roomStep(now){
   if(RM||!booted||whole){
     if(held&&!whole||q===lastQ&&!lively&&booted&&!whole)return;
     lastQ=q;if(!draw(t))return;
-    rest--;    if(!booted&&!Q.has('scale')){if(!draw(t)&&still)return;if(fitGPU(.05))draw(t)}   /* the first one also warms the GPU up; the second is the one to go by */
+    rest--;    if(!booted&&!Q.has('scale')){if(!draw(t)&&still)return;const cap=!Q.has('scale')&&capScreen();if(fitGPU(.05)||cap||!sets[1]&&frameMs()>34){if(cap)resize();draw(t)}}   /* the first one also warms the GPU up; the second is the one to go by */
     dirty=false;if(!sp)sp=startProg(scopeSrc());if(!booted)bootDone()}
   else{
     const cam=camNow(t,true),out=cam.p[2]>3.1,slow=unit()>170,all=unit()*sets[0].a.w*sets[0].a.h/1e6;let fresh=false;
     /* beside the open television the room gets what the set leaves over: more while there's no picture to keep running */
-    const ms=near&&late<.06?(slow&&tvState!=='play'?11:4.5):telly?.isOpen()?8:Math.max(5,Math.min(18,tick*.7));
+    const ms=near&&late<.06?(slow&&tvState!=='play'?11:4.5):telly?.isOpen()?8:Math.max(4.5,Math.min(18,(tick-Math.min(showMs,tick*.6))*.86));
     const v=eye?Math.hypot(...v3(cam.p,eye))/Math.max(.004,s):0;eye=cam.p;speed+=(v-speed)*.4;
-    if(sets[1]){const k=anim&&(!anim.entry||all>200)||!out&&speed>(which?.3:.9)||slow&&near&&late>.06?1:0;   /* arriving: a quick small frame first, from the right place */if(k!==which&&(k||!job))use(k)}
-    if(!gpuBusy()){
+    /* the largest size of room that keeps up: a frame is only good for as long as the eye is still near where it was drawn from */
+    if(sets[1]){const gap=i=>{const S=sets[i]?.a;return S?tick*Math.ceil(all*(S.w*S.h)/(sets[0].a.w*sets[0].a.h)/Math.max(1,ms-TOLL))*lag:1e9},
+        near2=out?.4:.06,off=i=>speed*gap(i)/2000,k0=off(0)>(which?.6:1)*near2||anim&&!anim.entry||slow&&near&&late>.06,k=!k0?0:sets[2]&&(off(1)>(which>1?.08:.12)||gap(1)>(which>1?90:120))?2:1;
+      if(k!==which&&(k>which||!job))use(k)}
+    /* still at the last one? Then don't pile another picture on top: with nothing but showing to do, the room would never get its turn */
+    const clog=gpuBusy();clogN=clog?clogN+1:0;
+    if(!clog){
       if(ptMoved&&!job?.live)feel();
-      if(!job&&(held&&!rush?heldN<(near?14:10)&&q!==lastQ:q!==lastQ||lively)&&ready()){lastQ=q;const stir=dirty;dirty=false;if(held)heldN++;else heldN=0;
-        const lead=lively?Math.min(slow?380:170,1.5*tick*Math.ceil(frameMs()/(ms-TOLL))):0,up=cv.width/fbB.w;
+      if(!job&&(held&&!rush?heldN<22&&q!==lastQ:q!==lastQ||lively)&&ready()){lastQ=q;const stir=dirty;dirty=false;if(held)heldN++;else heldN=0;
+        const need=tick*Math.ceil(frameMs()/Math.max(1,ms-TOLL)),lead=lively?Math.min(slow?380:260,1.5*need*lag):0,up=cv.width/fbB.w;
         /* standing still, with the picture settled: from here on only the parts that change, seen from where the last whole frame was
            drawn. The slow sway of the head is put back in when it's shown; a whole frame follows once it adds up to nearly a centimetre. */
-        if(!lively&&!view&&!intro&&!stir&&all>45&&mode===0&&!rsv.bad&&shown?.full&&!which&&calmN>=Math.min(14,5+up*up*1.2)&&Math.hypot(...v3(shown.cam.p,cam.p))<.009&&sameAim(shown.cam,cam))begin(t,shown.cam,someOf(shown.cam));
+        if(!lively&&!view&&!intro&&!stir&&all>45&&mode===0&&!rsv.bad&&shown?.full&&!which&&calmN>=Math.min(22,6+up*up*2.2)&&Math.hypot(...v3(shown.cam.p,cam.p))<.009&&sameAim(shown.cam,cam))begin(t,shown.cam,someOf(shown.cam));
         else if(near&&slow&&heldN>1&&!which&&!stir&&shown?.full&&telly?.isOpen()&&sameCam(shown.cam,camNow(0,false)))begin(t,shown.cam,besideSet(shown.cam));
-        else begin(t+lead/1000,lead?camSoon(now,t,lead):cam)}
+        else begin(t+lead/1000,lead?camSoon(now,t,lead):cam);if(job&&!job.some)job.est=need}
       if(job){if(slice(which?ms*1.25:ms)){finish();fresh=true}else if(!lively)mark()}}
     /* only so much can be seen from somewhere else: past a hand's width, what was hidden behind things starts to matter */
-    if(shown&&(fresh||lively||shown.k<1)){present(lively||all>45&&!view&&!intro?within(shown.cam,cam,out?.4:slow&&which?.1:.07):null,!lively);mark()}
+    if(shown&&(fresh||lively||shown.k<1)&&(clogN<2||clogN%4===0)){present(lively||all>45&&!view&&!intro?within(shown.cam,cam,out?.6:lively?.45:.07):null,!lively);mark()}
     if(fresh&&!which)adapt(lively)}
   if(sp&&!sp.ok&&!sp.bad)linked(sp);
   if(sp&&sp.bad&&!spLite&&!gl.isContextLost()){spLite=true;sp=startProg(scopeSrc())}}
@@ -5021,7 +5135,9 @@ function endIntro(){
   document.body.classList.remove('intro','away');
   $('dock').inert=$('brand').inert=false;
   dirty=true;songSync();fitIdx();if(gl&&!still&&!RM&&!SHOT&&fitGPU(.05))settle=20;   /* no more flying: time for a sharper room */
-  if(!still){const calm=window.requestIdleCallback||(f=>setTimeout(f,200));setTimeout(()=>calm(()=>{if(!view)hifiPrep()}),2600);setTimeout(()=>calm(()=>{if(!view)tellyPrep()}),4800)}}
+  if(!still){const calm=window.requestIdleCallback||(f=>setTimeout(f,200));setTimeout(()=>calm(()=>{if(!view)hifiPrep()}),2600);setTimeout(()=>calm(()=>{if(!view)tellyPrep()}),4800);
+    /* the notebook is a page of its own typeface: set it once out of sight, or the first time it opens it holds everything up */
+    setTimeout(()=>calm(()=>{const el=VIEWS.book;if(view||busy||!el.hidden)return;el.style.visibility='hidden';el.hidden=false;bookShow(bookCur);el.getBoundingClientRect();el.hidden=true;el.style.visibility=''}),3700)}}
 function skipIntro(){
   if(!intro||!booted)return;
   anim=null;pose={p:[...ROOM.p],t:[...ROOM.t]};away=0;taaN=0;endIntro()}
